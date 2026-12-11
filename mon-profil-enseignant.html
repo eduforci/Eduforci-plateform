@@ -53,9 +53,6 @@ button:hover{background:#084ec7;}
 input:checked + .slider{background:#28a745;}
 input:checked + .slider:before{transform:translateX(26px);}
 
-.wave-box{margin-top:10px;padding:16px;background:#f0f9ff;border-radius:12px;border:1px solid #cfe8ff;}
-.wave-box p.hint{color:#666;font-size:13px;margin-top:6px;}
-
 .photo-zone{text-align:center;}
 .avatar-preview{width:140px;height:140px;border-radius:50%;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;background:#eaf1ff;color:#0B63F6;font-size:40px;font-weight:700;border:4px solid #0B63F6;overflow:hidden;}
 .avatar-preview img{width:100%;height:100%;object-fit:cover;}
@@ -212,12 +209,6 @@ Tarif à discuter (je fixerai le prix avec chaque parent/établissement)
 </label>
 </div>
 
-<div class="wave-box">
-<label>💳 Numéro Wave (pour recevoir vos paiements)</label>
-<input id="numeroWave" type="tel" placeholder="Ex : 07 00 00 00 00">
-<p class="hint">Ce numéro reste privé : il est transmis uniquement à l'administrateur de la plateforme, pour l'organisation de vos paiements. Il n'apparaît jamais sur votre profil public.</p>
-</div>
-
 <button id="btnEnregistrer">💾 Enregistrer les modifications</button>
 
 <div class="msg ok" id="msgOk">✔ Profil mis à jour avec succès.</div>
@@ -280,7 +271,6 @@ onAuthStateChanged(auth, async (user) => {
         document.getElementById("tarifHeure").value = tarifType === "heure" && tarifActuel > 0 ? tarifActuel : "";
         document.getElementById("tarifMois").value = tarifType === "mois" && tarifActuel > 0 ? tarifActuel : "";
         mettreAJourZonesTarif();
-        document.getElementById("numeroWave").value = data.numeroWave || "";
         document.getElementById("toggleDisponible").checked = data.disponible !== false;
         afficherAvatar(data.photo || "");
         mettreAJourEtatTexte();
@@ -431,7 +421,6 @@ document.getElementById("btnEnregistrer").addEventListener("click", async () => 
             experience: document.getElementById("experience").value,
             tarif: tarifFinal,
             tarifType: typeTarif,
-            numeroWave: document.getElementById("numeroWave").value.trim(),
             disponible: document.getElementById("toggleDisponible").checked
         }, { merge: true });
 
