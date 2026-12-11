@@ -37,7 +37,9 @@
       var garland = document.createElement("div");
       garland.className = "noel-garland";
       var couleurs = ["#FDB813", "#ffffff", "#FF8A00", "#FFD966"];
-      var largeur = hero.clientWidth || window.innerWidth;
+      var hote = document.querySelector(".navbar") || hero;
+      if (getComputedStyle(hote).position === "static") hote.style.position = "relative";
+      var largeur = hote.clientWidth || window.innerWidth;
       var nb = Math.max(8, Math.floor(largeur / 34));
       for (var i = 0; i < nb; i++) {
         var a = document.createElement("span");
@@ -50,7 +52,7 @@
         a.style.animationDelay = (i * 0.23) + "s";
         garland.appendChild(a);
       }
-      hero.appendChild(garland);
+      hote.appendChild(garland);
 
       var etoiles = document.createElement("div");
       etoiles.className = "noel-etoiles";
