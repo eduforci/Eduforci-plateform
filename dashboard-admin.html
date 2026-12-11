@@ -248,6 +248,13 @@ Voici le centre de contrôle d'EDUFORCI. Vous pouvez gérer les utilisateurs, le
 <br><br>
 
 <div class="welcome">
+<h2>📣 Sondage : comment ils ont découvert le site</h2>
+<p id="sondageTotal" style="color:#888;font-size:13px;margin:8px 0 14px;"></p>
+<div id="sondageStats"></div>
+</div>
+<br><br>
+
+<div class="welcome">
 
 <h2>📈 Activité du jour — <span id="dateAujourdhui"></span></h2>
 
@@ -320,6 +327,46 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("nbParents").innerHTML = parentsRes.status === "fulfilled" ? parentsRes.value.size : "!";
     document.getElementById("nbEtablissements").innerHTML = etablissementsRes.status === "fulfilled" ? etablissementsRes.value.size : "!";
     document.getElementById("nbReservations").innerHTML = reservationsRes.status === "fulfilled" ? reservationsRes.value.size : "!";
+
+    // ---------- Sondage : source de découverte ----------
+    const sondageBox = document.getElementById("sondageStats");
+    if (enseignantsRes.status === "fulfilled") {
+        const comptes = {};
+        let repondu = 0, total = 0;
+        enseignantsRes.value.forEach(d => {
+            total++;
+            const src = (d.data().sourceDecouverte || "").trim();
+            if (src) {
+                comptes[src] = (comptes[src] || 0) + 1;
+                repondu++;
+            }
+        });
+
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+        document.getElementById("sondageTotal").textContent =
+            repondu + " réponse(s) sur " + total + " enseignant(s) (" + (total - repondu) + " sans réponse)";
+
+        if (!repondu) {
+            sondageBox.innerHTML = "<p>Aucune réponse pour le moment.</p>";
+        } else {
+            sondageBox.innerHTML = Object.entries(comptes)
+                .sort((a, b) => b[1] - a[1])
+                .map(([src, n]) => {
+                    const pct = Math.round(n / repondu * 1000) / 10;
+                    return `<div style="margin-bottom:12px;">
+                      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;">
+                        <span>${esc(src)}</span><strong>${n} · ${pct}%</strong>
+                      </div>
+                      <div style="background:#f4f7fc;border-radius:8px;height:10px;">
+                        <div style="background:#0B63F6;width:${pct}%;height:10px;border-radius:8px;"></div>
+                      </div>
+                    </div>`;
+                }).join("");
+        }
+    } else {
+        sondageBox.innerHTML = "<p>Impossible de charger les données.</p>";
+    }
 
     // ---------- Activité du jour (calculée à partir des vraies données) ----------
 
@@ -415,4 +462,3 @@ document.getElementById("btnDeconnexion").addEventListener("click", async (e) =>
 </body>
 
 </html>
-  
