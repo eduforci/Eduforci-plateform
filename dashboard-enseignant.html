@@ -151,6 +151,21 @@ color:#666;
 
 }
 
+
+.sondage-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,32,78,.75);z-index:200000;align-items:center;justify-content:center;padding:20px;}
+.sondage-overlay.ouvert{display:flex;}
+.sondage-box{background:#fff;border-radius:20px;padding:28px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);}
+.sondage-box h2{color:#153A73;margin-bottom:8px;font-size:22px;}
+.sondage-box p.intro{color:#666;font-size:14px;margin-bottom:18px;line-height:1.5;}
+.sondage-option{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #e1e6f0;border-radius:12px;margin-bottom:10px;cursor:pointer;font-size:15px;color:#333;transition:.2s;}
+.sondage-option:hover{border-color:#0B63F6;background:#f4f8ff;}
+.sondage-option input{width:18px;height:18px;flex-shrink:0;accent-color:#0B63F6;}
+#sondageAutreTexte{display:none;width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:10px;}
+#sondageErreur{display:none;color:#d93025;font-weight:600;font-size:14px;margin-bottom:10px;}
+#btnSondageValider{width:100%;padding:14px;margin-top:8px;background:#0B63F6;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;}
+#btnSondageValider:disabled{opacity:.6;cursor:default;}
+#btnSondagePlusTard{width:100%;padding:10px;margin-top:6px;background:none;border:none;color:#888;font-size:14px;cursor:pointer;}
+
 .menu-toggle{display:none;position:fixed;top:20px;left:20px;z-index:100000;background:#153A73;color:#fff;border:none;width:48px;height:48px;border-radius:12px;font-size:20px;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer;}
 .sidebar-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:9998;}
 @media (max-width:900px){
@@ -284,11 +299,34 @@ Postulez pour rejoindre les <strong>enseignants certifiés de la structure EDUFO
 </div>
 
 </div>
+
+<div class="sondage-overlay" id="sondageOverlay">
+<div class="sondage-box">
+<h2>🎉 Bienvenue sur EDUFORCI !</h2>
+<p class="intro">Une petite question pour nous aider : <strong>comment avez-vous découvert notre site ?</strong></p>
+
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="Facebook"> 📘 Facebook</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="WhatsApp"> 💬 WhatsApp</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="TikTok"> 🎵 TikTok</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="Instagram"> 📸 Instagram</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="Recherche Google"> 🔍 Recherche sur Google</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="Ami ou collègue"> 🤝 Un ami, un collègue ou un proche</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="Flyer ou affiche"> 📄 Flyer ou affiche</label>
+<label class="sondage-option"><input type="radio" name="sourceSondage" value="Autre"> ✏️ Autre</label>
+
+<input type="text" id="sondageAutreTexte" placeholder="Précisez (ex : une émission, un groupe, une personne...)" maxlength="120">
+<div id="sondageErreur"></div>
+
+<button id="btnSondageValider">Valider ma réponse</button>
+<button id="btnSondagePlusTard">Répondre plus tard</button>
+</div>
+</div>
+
 <script type="module">
 
 import { auth, db } from "./js/firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-import { doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+import { doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 import { enregistrerDeconnexion, verifierDeconnexionForcee } from "./js/securite-suivi.js";
 
 onAuthStateChanged(auth, async (user) => {
@@ -337,6 +375,11 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     chargerStatistiques(user.uid, data.identifiant);
+
+    // Sondage "Comment avez-vous découvert le site ?" (affiché tant que l'enseignant n'a pas répondu)
+    if (data.sondageRepondu !== true && !sessionStorage.getItem("sondagePlusTard")) {
+        afficherSondage(docRef);
+    }
 
 } else {
     document.getElementById("chargementInfo").textContent = "Impossible de charger votre profil.";
@@ -414,6 +457,73 @@ async function chargerStatistiques(uid, identifiant) {
         elNote.textContent = "-";
         elSatisfaction.textContent = "-";
     }
+
+}
+
+
+// ---------------------------------------------
+// Sondage : comment l'enseignant a découvert le site
+// ---------------------------------------------
+
+function afficherSondage(docRef) {
+
+    const overlay = document.getElementById("sondageOverlay");
+    const autreTexte = document.getElementById("sondageAutreTexte");
+    const erreur = document.getElementById("sondageErreur");
+    const btnValider = document.getElementById("btnSondageValider");
+
+    overlay.classList.add("ouvert");
+
+    document.querySelectorAll('input[name="sourceSondage"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+            autreTexte.style.display = radio.value === "Autre" && radio.checked ? "block" : "none";
+            erreur.style.display = "none";
+        });
+    });
+
+    document.getElementById("btnSondagePlusTard").addEventListener("click", () => {
+        sessionStorage.setItem("sondagePlusTard", "1");
+        overlay.classList.remove("ouvert");
+    });
+
+    btnValider.addEventListener("click", async () => {
+
+        const choix = document.querySelector('input[name="sourceSondage"]:checked');
+
+        if (!choix) {
+            erreur.textContent = "Merci de choisir une réponse.";
+            erreur.style.display = "block";
+            return;
+        }
+
+        const precision = autreTexte.value.trim();
+
+        if (choix.value === "Autre" && !precision) {
+            erreur.textContent = "Merci de préciser votre réponse.";
+            erreur.style.display = "block";
+            return;
+        }
+
+        btnValider.disabled = true;
+        btnValider.textContent = "⏳ Envoi...";
+
+        try {
+            await setDoc(docRef, {
+                sourceDecouverte: choix.value,
+                sourceDecouvertePrecision: choix.value === "Autre" ? precision : "",
+                sondageRepondu: true,
+                dateSondage: serverTimestamp()
+            }, { merge: true });
+
+            overlay.classList.remove("ouvert");
+        } catch (e) {
+            erreur.textContent = "Une erreur est survenue. Réessayez.";
+            erreur.style.display = "block";
+            btnValider.disabled = false;
+            btnValider.textContent = "Valider ma réponse";
+        }
+
+    });
 
 }
 
