@@ -131,6 +131,8 @@ html{scroll-behavior:smooth;}
 /* =========================== BANDEAU DÉFILANT (HEADER) =========================== */
 .header-marquee{position:absolute;top:0;left:0;width:100%;height:var(--marquee-h);overflow:hidden;z-index:1;display:flex;align-items:center;pointer-events:none;background:#FDB813;}
 .marquee-track{display:inline-block;white-space:nowrap;padding-left:100%;animation:marqueeScroll 30s linear infinite;font-size:14px;font-weight:600;letter-spacing:.3px;color:#05204E;}
+/* Le défilement reste de droite à gauche même en arabe (langue écrite de droite à gauche) */
+.header-marquee, .marquee-track{direction:ltr;}
 @keyframes marqueeScroll{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
 @media (max-width:600px){:root{--marquee-h:34px;}.marquee-track{font-size:13px;}}
 /* =========================== STATISTIQUES =========================== */
