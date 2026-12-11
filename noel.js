@@ -15,18 +15,37 @@
       ".noel-ampoule{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:noelBlink 1.6s ease-in-out infinite alternate}" +
       ".noel-etoile{position:absolute;color:#FDB813;animation:noelTwinkle 2.4s ease-in-out infinite;text-shadow:0 0 6px rgba(253,184,19,.8)}" +
       ".noel-bonnet{position:absolute;width:34px;height:34px;pointer-events:none;z-index:5;transform:rotate(12deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}" +
+      ".header-marquee,.marquee-track{direction:ltr}.noel-msg{display:inline-block;padding-right:80px;white-space:nowrap}" +
       "@keyframes noelBlink{from{opacity:.35}to{opacity:1}}" +
       "@keyframes noelTwinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.1)}}" +
       "@media (prefers-reduced-motion:reduce){.noel-ampoule,.noel-etoile{animation:none;opacity:.8}}";
     document.head.appendChild(css);
 
-    /* 1. Message de vœux dans la bande jaune */
-    var bande = document.querySelector(".marquee-track span");
-    if (bande) {
-      bande.insertBefore(
-        document.createTextNode("🎄 Joyeuses fêtes et bonne année 2027 ! Préparez la rentrée de janvier avec un enseignant qualifié. ✨\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0"),
-        bande.firstChild
-      );
+    /* 1. Message de vœux dans la bande jaune (traduit selon la langue choisie) */
+    var MSG = {
+      fr: "🎄 Joyeuses fêtes et bonne année 2027 ! Préparez la rentrée de janvier avec un enseignant qualifié. ✨",
+      en: "🎄 Happy holidays and a happy 2027! Get ready for the January back-to-school with a qualified teacher. ✨",
+      de: "🎄 Frohe Feiertage und ein gutes neues Jahr 2027! Bereiten Sie den Schulstart im Januar mit einer qualifizierten Lehrkraft vor. ✨",
+      es: "🎄 ¡Felices fiestas y feliz año 2027! Prepare la vuelta al cole de enero con un profesor cualificado. ✨",
+      ar: "🎄 أعياد سعيدة وسنة 2027 سعيدة! حضّروا لعودة يناير الدراسية مع معلّم مؤهَّل. ✨",
+      zh: "🎄 节日快乐，2027 新年快乐！请在一月开学前为孩子找一位合格的教师。✨"
+    };
+    var piste = document.querySelector(".marquee-track");
+    if (piste) {
+      var msg = document.createElement("span");
+      msg.className = "noel-msg";
+      piste.insertBefore(msg, piste.firstChild);
+      var langAffichee = "";
+      var majMessage = function () {
+        var l = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+        if (!MSG[l]) l = "fr";
+        if (l === langAffichee) return;
+        langAffichee = l;
+        msg.textContent = MSG[l];
+      };
+      majMessage();
+      new MutationObserver(majMessage).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+      setInterval(majMessage, 1000);
     }
 
     /* 2. Guirlande et étoiles dans le héros */
