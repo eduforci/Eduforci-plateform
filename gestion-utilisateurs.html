@@ -267,6 +267,7 @@ overflow:hidden;
 <th id="entetNote" style="display:none;">Note moyenne</th>
 <th id="entetWave" style="display:none;">Numéro Wave</th>
 <th id="entetVerification" style="display:none;">Vérification</th>
+<th id="entetSource" style="display:none;">Source</th>
 <th>Statut</th>
 <th>Inscrit le</th>
 <th>Action</th>
@@ -308,6 +309,7 @@ document.getElementById("entetTarif").style.display = (type === "enseignants") ?
 document.getElementById("entetNote").style.display = (type === "enseignants") ? "table-cell" : "none";
 document.getElementById("entetWave").style.display = (type === "enseignants") ? "table-cell" : "none";
 document.getElementById("entetVerification").style.display = (type === "enseignants") ? "table-cell" : "none";
+document.getElementById("entetSource").style.display = (type === "enseignants") ? "table-cell" : "none";
 
 function formaterTarifAdmin(tarif, tarifType) {
     const nombre = Number(tarif);
@@ -416,6 +418,12 @@ async function chargerUtilisateurs() {
                    </td>`
                 : "";
 
+            const celluleSource = type === "enseignants"
+                ? `<td>${u.sourceDecouverte
+                    ? echapperHTML(u.sourceDecouverte) + (u.sourceDecouvertePrecision ? `<br><small style="color:#666;">${echapperHTML(u.sourceDecouvertePrecision)}</small>` : "")
+                    : "<span style='color:#999;'>Non renseigné</span>"}</td>`
+                : "";
+
             const estSuspendu = u.suspendu === true;
 const estMisEnAvant = u.miseEnAvant === true;
             const celluleStatut = `<td>
@@ -439,6 +447,7 @@ const estMisEnAvant = u.miseEnAvant === true;
                 ${celluleNote}
                 ${celluleWave}
                 ${celluleVerification}
+                ${celluleSource}
                 ${celluleStatut}
                 <td>${date}</td>
                 <td>
