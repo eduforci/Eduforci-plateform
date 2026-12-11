@@ -1,4 +1,4 @@
-/* =========================== EDUFORCI PLATFORM =========================== */
+tu/* =========================== EDUFORCI PLATFORM =========================== */
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
 :root{--marquee-h:38px;}
 body{background:#F5F8FF;color:#222;overflow-x:hidden;}
@@ -177,3 +177,5 @@ html{scroll-behavior:smooth;}
 /* =========================== ICÔNE WHATSAPP FLOTTANTE (halo plus visible) =========================== */
 @keyframes waPulseFort{0%{box-shadow:0 8px 22px rgba(0,0,0,.25),0 0 0 0 rgba(37,211,102,.6);}70%{box-shadow:0 8px 22px rgba(0,0,0,.25),0 0 0 18px rgba(37,211,102,0);}100%{box-shadow:0 8px 22px rgba(0,0,0,.25),0 0 0 0 rgba(37,211,102,0);}}
 button.wa-bouton{animation:waPulseFort 2.4s infinite;}
+html[dir=rtl] .marquee-track{animation-direction:reverse;}
+html[dir=rtl] .noel-msg{direction:rtl;}
