@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importer des questions de Philosophie — EDUFORCI</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f5fa;margin:0;padding:16px;color:#153A73}
+.carte{max-width:560px;margin:0 auto;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+h1{font-size:20px;margin-top:0}label{display:block;font-weight:bold;margin-top:14px}
+input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;margin-top:4px}
+button{width:100%;margin-top:18px;padding:14px;font-size:16px;font-weight:bold;color:#fff;background:#153A73;border:0;border-radius:10px}
+button:disabled{opacity:.5}#etat{margin-top:16px;padding:12px;border-radius:8px;background:#eef2fb;white-space:pre-wrap;font-size:14px}
+</style></head><body><div class="carte">
+<h1>Importer 90 questions de Philosophie (facile)</h1>
+<p>Niveau facile. QCM : connaissances disciplinaires (60), pédagogie (15), études de cas (15). Les questions déjà présentes ne sont pas dupliquées.</p>
+<label>Nom de la matière Philosophie (comme les enseignants la saisissent)</label><input id="nomPhilo" value="Philosophie">
+<button id="btn" disabled>Importer</button>
+<div id="etat">Vérification de votre accès administrateur...</div>
+</div>
+<script type="module">
+const etat = (t) => { document.getElementById("etat").textContent = t; };
+let auth, db, onAuthStateChanged, doc, getDoc, collection, addDoc, getDocs;
+try {
+etat("Chargement de la configuration du site...");
+({ auth, db } = await import("./js/firebase.js"));
+etat("Chargement de l'authentification...");
+({ onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js"));
+etat("Chargement de la base de données...");
+({ doc, getDoc, collection, addDoc, getDocs } = await import("https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js"));
+} catch (e) { etat("Erreur de chargement : " + (e.message || e) + "\n\nVérifiez la connexion internet et que le fichier est bien à la racine du site, à côté du dossier js."); throw e; }
+etat("Vérification de votre accès administrateur...");
+setTimeout(() => { if (document.getElementById("btn").disabled && document.getElementById("etat").textContent.startsWith("Vérification")) etat("Toujours en attente de la connexion à votre compte.\n\nConnectez-vous d'abord sur connexion-admin.html, puis rouvrez cette page. Vérifiez aussi la qualité de votre connexion internet."); }, 15000);
+const QUESTIONS = [
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le mot « philosophie » signifie, en grec ancien :","choix":["science des nombres","amour de la sagesse","art de bien parler","peur du savoir"],"bonne":2,"explication":"Philo = amour, sophia = sagesse."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui est le maître de Platon ?","choix":["Socrate","Descartes","Aristote","Épicure"],"bonne":1,"explication":"Socrate a été le maître de Platon."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a été le précepteur d'Alexandre le Grand ?","choix":["Pascal","Kant","Aristote","Socrate"],"bonne":3,"explication":"Aristote, élève de Platon."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"« Connais-toi toi-même » est une maxime associée à :","choix":["Socrate","Pascal","Marx","Sartre"],"bonne":1,"explication":"Elle était gravée au temple de Delphes et Socrate en a fait sa devise."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"« Je sais que je ne sais rien » est associé à :","choix":["Hobbes","Socrate","Freud","Descartes"],"bonne":2,"explication":"C'est la docte ignorance de Socrate."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a écrit le Discours de la méthode ?","choix":["Descartes","Sartre","Rousseau","Voltaire"],"bonne":1,"explication":"René Descartes, en 1637."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La raison est :","choix":["la faculté de penser, de juger et de raisonner","un objet","un sentiment","une émotion passagère"],"bonne":1,"explication":"C'est la capacité de comprendre et de raisonner."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Être libre, c'est d'abord :","choix":["pouvoir agir et choisir sans contrainte extérieure","ne rien faire","faire n'importe quoi sans conséquence","obéir aux autres"],"bonne":1,"explication":"La liberté suppose de pouvoir choisir et d'agir."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Une opinion est :","choix":["une vérité prouvée","un calcul","une loi","un avis personnel non démontré"],"bonne":4,"explication":"Elle n'est pas fondée sur des preuves solides."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Un préjugé est :","choix":["une loi","une démonstration","une preuve","un jugement porté sans examen préalable"],"bonne":4,"explication":"On juge avant d'avoir réfléchi ou vérifié."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Un argument est :","choix":["un souvenir","une question","une raison avancée pour soutenir une idée","une insulte"],"bonne":3,"explication":"Argumenter, c'est justifier sa thèse par des raisons."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La conscience, c'est :","choix":["la mémoire des chiffres","la richesse","la capacité de savoir ce que l'on pense, ressent et fait","le fait de dormir"],"bonne":3,"explication":"C'est le fait de se connaître et de connaître le monde."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le devoir est :","choix":["un loisir","un cadeau","ce qu'on a envie de faire","ce qu'on se sent moralement obligé de faire"],"bonne":4,"explication":"Il s'impose à la conscience morale."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le bonheur est :","choix":["une maladie","un état de satisfaction profonde et durable","toujours la richesse","une sensation d'une seconde"],"bonne":2,"explication":"Il se distingue du plaisir, qui est passager."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La justice consiste à :","choix":["favoriser ses amis","punir au hasard","obéir au plus fort","donner à chacun ce qui lui est dû"],"bonne":4,"explication":"C'est le respect du droit et de l'équité."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La morale est :","choix":["l'art de cuisiner","l'étude des étoiles","la science des plantes","l'ensemble des règles qui distinguent le bien du mal"],"bonne":4,"explication":"Elle guide nos actions selon des valeurs."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le travail est :","choix":["un repos","un rêve","une activité qui transforme la nature pour produire","un jeu"],"bonne":3,"explication":"Il demande un effort pour créer ou transformer."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La technique est :","choix":["un ensemble de procédés pour fabriquer ou agir efficacement","un sentiment","un animal","une religion"],"bonne":1,"explication":"Elle comprend outils, méthodes et savoir-faire."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'État est :","choix":["l'organisation politique d'une société, avec un pouvoir sur un territoire","un sport","une entreprise","une famille"],"bonne":1,"explication":"Il détient l'autorité politique et fait respecter les lois."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La démocratie est le régime où :","choix":["un seul homme décide","le pouvoir appartient au peuple","l'armée gouverne","seuls les riches votent"],"bonne":2,"explication":"Démos = peuple, kratos = pouvoir."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Une loi est :","choix":["une opinion","une règle obligatoire fixée par l'autorité légitime","un conseil","une habitude personnelle"],"bonne":2,"explication":"Elle s'impose à tous et prévoit des sanctions."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le désir est :","choix":["la satisfaction complète","l'oubli","la peur","la tendance vers ce qui nous manque"],"bonne":4,"explication":"On désire ce que l'on n'a pas."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Autrui désigne :","choix":["un objet","l'autre personne, distincte de moi","un animal","moi-même"],"bonne":2,"explication":"C'est l'autre, le semblable qui n'est pas moi."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La vérité est :","choix":["l'avis du plus fort","ce qui est à la mode","ce qu'on préfère","ce qui est conforme à la réalité"],"bonne":4,"explication":"Elle correspond à ce qui est réellement."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Une contradiction consiste à :","choix":["affirmer une chose et son contraire","dire la vérité","poser une question","donner un exemple"],"bonne":1,"explication":"Deux affirmations incompatibles ne peuvent pas être vraies ensemble."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Un paradoxe est :","choix":["une règle","une idée surprenante qui va contre l'opinion commune","une erreur de calcul","un synonyme"],"bonne":2,"explication":"Il étonne, mais peut contenir une vérité."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le logos, en grec, désigne :","choix":["la colère","la chance","la raison et le discours rationnel","la guerre"],"bonne":3,"explication":"Il s'oppose au mythe."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"En philosophie, la nature s'oppose souvent à :","choix":["la mer","le ciel","la montagne","la culture"],"bonne":4,"explication":"Nature : ce qui est donné. Culture : ce que les hommes construisent."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La culture est :","choix":["un instinct","l'ensemble des savoirs, coutumes et valeurs acquis par les hommes","ce qui existe sans l'homme","la couleur des plantes"],"bonne":2,"explication":"Elle se transmet par l'éducation et la vie en société."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le langage permet :","choix":["seulement de crier","de dormir","de voler","de communiquer et de penser avec des signes"],"bonne":4,"explication":"Il relie les hommes et structure la pensée."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'art est :","choix":["une loi","un calcul","une maladie","la production d'œuvres qui expriment ou font éprouver le beau"],"bonne":4,"explication":"Il vise l'expression, l'émotion et le beau."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a écrit Du contrat social ?","choix":["Descartes","Freud","Rousseau","Aristote"],"bonne":3,"explication":"Jean-Jacques Rousseau, en 1762."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a écrit Candide ?","choix":["Pascal","Spinoza","Marx","Voltaire"],"bonne":4,"explication":"Conte philosophique de Voltaire (1759)."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a écrit L'Étranger ?","choix":["Albert Camus","Victor Hugo","Jean-Paul Sartre","Émile Zola"],"bonne":1,"explication":"Roman d'Albert Camus (1942)."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"« L'homme n'est qu'un roseau, mais c'est un roseau pensant » : qui l'a écrit ?","choix":["Nietzsche","Pascal","Platon","Sartre"],"bonne":2,"explication":"Pascal, dans les Pensées."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui est considéré comme le père de la psychanalyse ?","choix":["Auguste Comte","Hegel","Sigmund Freud","Karl Marx"],"bonne":3,"explication":"Freud a fondé la psychanalyse à Vienne."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a écrit Le Manifeste du parti communiste avec Engels ?","choix":["Karl Marx","Kant","Hobbes","Bergson"],"bonne":1,"explication":"Publié en 1848."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Qui a écrit Le Léviathan ?","choix":["Locke","Hobbes","Aristote","Sartre"],"bonne":2,"explication":"Thomas Hobbes, en 1651."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Kant était un philosophe :","choix":["américain","italien","allemand","japonais"],"bonne":3,"explication":"Emmanuel Kant vivait à Königsberg, en Prusse."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Nietzsche est l'auteur de :","choix":["L'Éthique","Ainsi parlait Zarathoustra","Les Misérables","Candide"],"bonne":2,"explication":"Œuvre de Friedrich Nietzsche (1883-1885)."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Jean-Paul Sartre est un philosophe :","choix":["positiviste","épicurien","stoïcien","existentialiste"],"bonne":4,"explication":"Il a popularisé l'existentialisme."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Quel siècle est appelé « siècle des Lumières » ?","choix":["le XVIIIe","le XVIIe","le XVIe","le XXe"],"bonne":1,"explication":"Le XVIIIe siècle, avec Voltaire, Rousseau, Diderot, Kant."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'Encyclopédie a été dirigée par :","choix":["Diderot et d'Alembert","Marx et Engels","Sartre et Camus","Platon et Aristote"],"bonne":1,"explication":"Grande œuvre collective des Lumières."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Laquelle est une question philosophique ?","choix":["Quelle heure est-il ?","Quelle est la capitale du Mali ?","Combien font 2 + 2 ?","Qu'est-ce que la liberté ?"],"bonne":4,"explication":"Elle appelle une réflexion, pas une réponse factuelle."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Un syllogisme est :","choix":["un poème","une figure de style","une couleur","un raisonnement en trois propositions dont la conclusion découle des deux premières"],"bonne":4,"explication":"Exemple : Tous les hommes sont mortels, Socrate est un homme, donc Socrate est mortel."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le doute, pour un philosophe, sert surtout à :","choix":["faire perdre du temps","tout détruire","examiner ce qu'on croit pour chercher la vérité","éviter de penser"],"bonne":3,"explication":"Douter, c'est vérifier avant de croire."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'empirisme affirme que la connaissance vient surtout :","choix":["du hasard","de l'expérience","de Dieu seul","des rêves"],"bonne":2,"explication":"Les sens et l'expérience sont la source des idées."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le rationalisme affirme que la connaissance vient surtout :","choix":["des sens uniquement","de la raison","de la chance","de l'obéissance"],"bonne":2,"explication":"La raison est la principale source de savoir."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le scepticisme est :","choix":["l'attitude de celui qui doute de la possibilité d'atteindre la vérité","la certitude absolue","la foi religieuse","un sport"],"bonne":1,"explication":"Le sceptique suspend son jugement."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le relativisme soutient que :","choix":["la vérité dépend des personnes ou des cultures","rien n'existe","la science est inutile","tout est absolu"],"bonne":1,"explication":"Il refuse l'existence de vérités universelles."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'humanisme place au centre :","choix":["les animaux","les machines","l'homme et sa dignité","l'argent"],"bonne":3,"explication":"Il valorise l'être humain, son savoir et sa liberté."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'utilitarisme juge une action selon :","choix":["la couleur","ses conséquences : le plus de bonheur pour le plus grand nombre","la beauté","la tradition"],"bonne":2,"explication":"Doctrine de Bentham et de Stuart Mill."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'histoire est :","choix":["la science des nombres","un sport","un art","l'étude du passé des sociétés humaines"],"bonne":4,"explication":"Elle étudie et interprète le passé des hommes."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Un concept est :","choix":["un objet précis","une idée générale et abstraite qui désigne une classe d'objets","un lieu","un animal"],"bonne":2,"explication":"Exemple : le concept de « chaise »."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Être responsable, c'est :","choix":["accepter de répondre de ses actes","ne jamais agir","oublier ses fautes","blâmer les autres"],"bonne":1,"explication":"On assume les conséquences de ce qu'on fait."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La tolérance consiste à :","choix":["imposer ses idées","fuir","accepter que d'autres pensent ou vivent différemment","insulter les autres"],"bonne":3,"explication":"Elle suppose le respect des différences."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"L'égalité en droit signifie que :","choix":["tous sont identiques","personne n'a de droits","tous ont les mêmes droits","certains valent plus que d'autres"],"bonne":3,"explication":"Égalité ne veut pas dire identité."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Le mot « éthique » est proche de :","choix":["calcul","musique","morale","cuisine"],"bonne":3,"explication":"Les deux mots parlent du bien et du mal dans l'action."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"Une définition sert à :","choix":["raconter une histoire","calculer","préciser le sens d'un mot ou d'un concept","insulter"],"bonne":3,"explication":"Définir permet de bien comprendre les notions."},
+{"m":"PHILOSOPHIE","categorie":"disciplinaire","difficulte":"facile","question":"La vérité scientifique se distingue de l'opinion car elle repose sur :","choix":["les rumeurs","la mode","des preuves et des vérifications","l'autorité seule"],"bonne":3,"explication":"La science teste et contrôle ses affirmations."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Une leçon bien préparée commence par :","choix":["la fin du cours","une punition","le hasard","des objectifs clairs"],"bonne":4,"explication":"Savoir ce que les élèves doivent apprendre guide toute la leçon."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Pour susciter l'intérêt des élèves au début du cours, on peut :","choix":["parler sans les regarder","leur donner une punition","dicter immédiatement","poser une question ou un problème qui les interpelle"],"bonne":4,"explication":"Une question ouverte éveille la curiosité."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Une dissertation comporte :","choix":["des dessins","un poème","un titre seulement","une introduction, un développement et une conclusion"],"bonne":4,"explication":"C'est la structure de base."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"L'évaluation sert à :","choix":["punir","mesurer ce que l'élève a appris et ses progrès","passer le temps","décourager"],"bonne":2,"explication":"Elle informe l'élève et l'enseignant."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Un enseignant doit traiter tous ses élèves avec :","choix":["équité et respect","favoritisme","moquerie","indifférence"],"bonne":1,"explication":"Chaque élève a droit au même respect."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Pour vérifier que les élèves ont compris, on peut :","choix":["les punir","ne rien faire","leur poser des questions et leur demander de reformuler","accélérer le cours"],"bonne":3,"explication":"La reformulation montre la compréhension réelle."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Un objectif pédagogique est :","choix":["ce que l'élève doit savoir ou savoir faire à la fin","une note","une punition","un uniforme"],"bonne":1,"explication":"Il décrit l'apprentissage visé."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Le travail en groupe favorise :","choix":["le silence","la triche","l'échange et l'entraide","l'isolement"],"bonne":3,"explication":"Les élèves confrontent leurs idées et s'aident."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Des consignes doivent être :","choix":["secrètes","claires et précises","longues et confuses","changeantes"],"bonne":2,"explication":"L'élève doit savoir exactement ce qu'on attend de lui."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Le règlement intérieur est :","choix":["un emploi du temps","l'ensemble des règles de vie de l'établissement","un manuel de philosophie","une note"],"bonne":2,"explication":"Il définit droits et devoirs de chacun."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Une bonne introduction de dissertation contient :","choix":["des citations sans lien","une amorce, une problématique et l'annonce du plan","la liste des élèves","seulement la conclusion"],"bonne":2,"explication":"Elle introduit le sujet et annonce la démarche."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Corriger une copie utilement, c'est :","choix":["donner seulement une note","ne rien écrire","la barrer entièrement","annoter pour expliquer les erreurs et indiquer comment progresser"],"bonne":4,"explication":"Les commentaires aident l'élève à s'améliorer."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"La ponctualité de l'enseignant est :","choix":["inutile","un luxe","sans importance","une preuve de sérieux et un exemple pour les élèves"],"bonne":4,"explication":"L'enseignant donne l'exemple."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Le cahier de textes sert à :","choix":["noter le contenu des cours et les travaux donnés","dessiner","ranger les copies","jouer"],"bonne":1,"explication":"Il garde la trace de la progression."},
+{"m":"PHILOSOPHIE","categorie":"pedagogie","difficulte":"facile","question":"Pour garder l'attention d'une classe, il vaut mieux :","choix":["crier","parler très longtemps sans pause","varier les activités et faire participer les élèves","interdire les questions"],"bonne":3,"explication":"La participation soutient l'attention."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève arrive en retard à votre cours. Que faites-vous ?","choix":["Vous l'humiliez devant la classe","Vous arrêtez le cours","Vous le faites entrer calmement, notez le retard et lui parlez après le cours","Vous le laissez dehors toute la séance"],"bonne":3,"explication":"On évite de perturber la classe et on dialogue ensuite."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève dit qu'il n'a pas compris la leçon. Que faites-vous ?","choix":["Vous reformulez autrement avec un exemple concret","Vous passez à la suite","Vous vous fâchez","Vous lui dites de se débrouiller"],"bonne":1,"explication":"Expliquer autrement aide l'élève à comprendre."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève oublie son cahier. Que faites-vous ?","choix":["Vous le chassez de la classe","Vous le frappez","Vous l'ignorez toujours","Vous lui permettez d'emprunter une feuille et lui rappelez l'importance du matériel"],"bonne":4,"explication":"On rappelle la règle sans pénaliser l'apprentissage."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Deux élèves se disputent en classe. Que faites-vous ?","choix":["Vous prenez parti pour l'un","Vous les séparez, calmez la situation et en parlez ensuite avec eux","Vous riez","Vous les frappez"],"bonne":2,"explication":"Il faut apaiser puis régler le conflit."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Vous surprenez un élève en train de tricher à un devoir. Que faites-vous ?","choix":["Vous humiliez l'élève devant tous","Vous ne dites rien","Vous le renvoyez de l'école aussitôt","Vous appliquez la règle prévue (retrait de la copie ou sanction) et parlez à l'élève après"],"bonne":4,"explication":"On applique la règle de façon juste et éducative."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève est absent depuis plusieurs jours. Que faites-vous ?","choix":["Vous le rayez de la liste","Vous attendez qu'il revienne","Vous le punissez à son retour","Vous informez l'administration ou la famille et l'aidez à rattraper les cours"],"bonne":4,"explication":"Un suivi aide l'élève à ne pas décrocher."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève utilise son téléphone pendant le cours. Que faites-vous ?","choix":["Vous le laissez faire","Vous cassez son téléphone","Vous lui rappelez le règlement et lui demandez de le ranger ou de le remettre","Vous criez sur lui"],"bonne":3,"explication":"On applique le règlement avec calme."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un parent vient vous voir pour parler des résultats de son enfant. Que faites-vous ?","choix":["Vous refusez de le recevoir","Vous critiquez son enfant devant lui","Vous l'accueillez poliment et lui expliquez les résultats avec des exemples","Vous lui dites de revenir l'an prochain"],"bonne":3,"explication":"Le dialogue avec les parents est essentiel."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Il y a trop de bruit dans la classe. Que faites-vous ?","choix":["Vous quittez la classe","Vous donnez zéro à tous","Vous criez plus fort","Vous attendez le calme, rappelez les règles et reprenez la parole posément"],"bonne":4,"explication":"Un enseignant calme et ferme installe le silence."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un excellent élève s'ennuie car il comprend trop vite. Que faites-vous ?","choix":["Vous lui donnez moins de travail","Vous le faites taire","Vous l'ignorez","Vous lui proposez des exercices ou des lectures plus approfondis"],"bonne":4,"explication":"On adapte le travail pour le stimuler."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève pose une question dont vous ne connaissez pas la réponse. Que faites-vous ?","choix":["Vous reconnaissez honnêtement ne pas savoir et vous cherchez la réponse pour le prochain cours","Vous changez de sujet","Vous inventez une réponse","Vous punissez l'élève"],"bonne":1,"explication":"L'honnêteté intellectuelle est un modèle pour les élèves."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève se moque d'un camarade. Que faites-vous ?","choix":["Vous arrêtez la moquerie, rappelez le respect dû à chacun et parlez aux deux élèves","Vous riez avec lui","Vous ne dites rien","Vous humiliez les deux"],"bonne":1,"explication":"On protège la victime et on éduque l'auteur."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève n'a pas fait son devoir. Que faites-vous ?","choix":["Vous le frappez","Vous l'ignorez toujours","Vous l'exclurez de l'école","Vous lui demandez la raison, rappelez l'importance du travail et lui laissez un délai raisonnable"],"bonne":4,"explication":"On comprend d'abord, puis on exige le travail."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Un élève s'endort en classe. Que faites-vous ?","choix":["Vous le moquez","Vous jetez de l'eau sur lui","Vous le laissez dormir","Vous le réveillez gentiment et vous vous renseignez sur sa fatigue après le cours"],"bonne":4,"explication":"La fatigue peut cacher un problème à repérer."},
+{"m":"PHILOSOPHIE","categorie":"etude_de_cas","difficulte":"facile","question":"Vous allez être en retard à votre cours à cause des transports. Que faites-vous ?","choix":["Vous laissez la classe sans surveillance","Vous ne venez pas sans prévenir","Vous inventez une excuse","Vous prévenez l'administration et organisez une activité pour les élèves"],"bonne":4,"explication":"Prévenir permet d'assurer la continuité du cours."}
+];
+const btn = document.getElementById("btn");
+onAuthStateChanged(auth, async (user) => {
+if (!user) { window.location.href = "connexion-admin.html"; return; }
+try {
+const s = await getDoc(doc(db, "admins", user.uid));
+if (!s.exists()) { etat("Accès refusé : ce compte n'est pas administrateur."); return; }
+etat("Prêt. " + QUESTIONS.length + " questions à importer.");
+btn.disabled = false;
+} catch (e) { etat("Erreur : " + (e.code || e.message)); }
+}, (e) => { etat("Erreur d'authentification : " + (e.code || e.message)); });
+btn.addEventListener("click", async () => {
+btn.disabled = true;
+const noms = { PHILOSOPHIE: document.getElementById("nomPhilo").value.trim() };
+if (!noms.PHILOSOPHIE) { etat("Remplissez le nom de la matière."); btn.disabled = false; return; }
+try {
+etat("Lecture de la banque existante...");
+const snap = await getDocs(collection(db, "questionsRecrutement"));
+const existantes = new Set(snap.docs.map(d => (d.data().matiere || "") + "||" + (d.data().question || "")));
+let ajoutees = 0, ignorees = 0, echecs = 0;
+for (const q of QUESTIONS) {
+const matiere = noms[q.m];
+if (existantes.has(matiere + "||" + q.question)) { ignorees++; continue; }
+try {
+await addDoc(collection(db, "questionsRecrutement"), {
+type: "qcm", matiere, difficulte: q.difficulte, categorie: q.categorie,
+question: q.question, choix: q.choix, reponseCorrecte: q.bonne - 1,
+explication: q.explication, bareme: null, corrigeIndicatif: null
+});
+ajoutees++;
+} catch (e) { echecs++; console.error(e); etat("Erreur sur une question : " + (e.code || e.message)); }
+etat("Import en cours... " + (ajoutees + ignorees + echecs) + " / " + QUESTIONS.length);
+}
+etat("Terminé ✅\nAjoutées : " + ajoutees + "\nDéjà présentes : " + ignorees + "\nÉchecs : " + echecs + "\n\nVous pouvez maintenant supprimer ce fichier de GitHub.");
+} catch (e) { etat("Erreur : " + (e.code || e.message)); btn.disabled = false; }
+});
+</script></body></html>
