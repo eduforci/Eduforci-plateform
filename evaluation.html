@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche d'évaluation du répétiteur — EDUFORCI</title>
+<meta name="claude:search" content="Formulaire mobile pour les parents : évaluation trimestrielle d'un répétiteur ou enseignant (7 critères notés de 1 à 5 étoiles, appréciation globale, questions oui/non, commentaires). Le parent renseigne ses coordonnées, sa ville et son quartier, ses enfants et un ou deux répétiteurs (littéraire, scientifique), puis envoie la fiche par WhatsApp. Style bleu marine et jaune, de type fiche de suivi scolaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14246b;--navy2:#0d1a52;--gold:#f5b301;--gold2:#fff3c9;--bg:#f2f4fa;--ink:#1b2240;--mut:#5d6585;--line:#d9deee;--ok:#128c4a;--bad:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:22px 18px 26px;text-align:center;border-bottom:5px solid var(--gold)}
+.logo{width:58px;height:58px;border-radius:50%;background:#fff;margin:0 auto 8px;display:grid;place-items:center}
+.brand{font-weight:800;letter-spacing:.06em;font-size:22px}
+.tag{font-size:13px;opacity:.85;margin-top:2px}
+.top h1{margin:16px auto 6px;font-size:22px;line-height:1.2;max-width:460px}
+.top p{margin:0 auto;max-width:460px;font-size:14px;opacity:.9}
+.wrap{max-width:640px;margin:0 auto;padding:14px 12px 40px}
+</style>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 3 1.5 8 12 13l8.5-4.05V15h1.5V8L12 3z" fill="#14246b"/><path d="M5.5 11.5v4.2c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-4.2L12 14.6l-6.5-3.1z" fill="#f5b301"/></svg>
+  </div>
+  <div class="brand">EDUFORCI</div>
+  <div class="tag">L'art d'accompagner la réussite scolaire</div>
+  <h1>Fiche d'évaluation du répétiteur</h1>
+  <p>Évaluation trimestrielle par le parent / client. Cela prend environ 5 minutes.</p>
+</header>
+
+<main class="wrap" id="app">
+
+<style>
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden;box-shadow:0 2px 10px rgba(20,36,107,.06)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.card-h.gold{background:var(--gold);color:var(--navy2)}
+.card-h.navy{background:var(--navy);color:#fff}
+.card-b{padding:14px}
+.hint{font-size:13px;color:var(--mut);margin:0 0 12px}
+.grid{display:grid;gap:12px}
+@media (min-width:520px){.grid.two{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-weight:700;font-size:14px}
+label.f .req{color:var(--bad)}
+label.f input,label.f select,label.f textarea,.inp{display:block;width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-weight:400;color:var(--ink);background:#fff}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(245,179,1,.45);border-color:var(--gold)}
+.sub{margin:0 0 10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:#fafbff}
+.sub-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:8px;color:var(--navy)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 16px;cursor:pointer}
+.btn.line{background:#fff;border:2px dashed var(--navy);color:var(--navy);width:100%}
+.btn.main{background:var(--navy);color:#fff;width:100%;font-size:17px;padding:15px}
+.btn.gold{background:var(--gold);color:var(--navy2)}
+.btn.small{padding:6px 10px;font-size:13px;background:#fff;border:1.5px solid var(--bad);color:var(--bad);border-radius:9px}
+.btn:focus-visible,a.wa:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--navy);margin:0}
+.chk:has(input:checked){border-color:var(--navy);background:#eef1ff}
+</style>
+
+<section class="card">
+  <div class="card-h gold">Période</div>
+  <div class="card-b grid two">
+    <label class="f">Année scolaire
+      <select id="annee" data-s="top" data-f="annee"></select>
+    </label>
+    <label class="f">Trimestre
+      <select id="trimestre" data-s="top" data-f="trimestre">
+        <option>Trimestre 1</option><option>Trimestre 2</option><option>Trimestre 3</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h gold">1 · Vos informations (parent / client)</div>
+  <div class="card-b grid two">
+    <label class="f" style="grid-column:1/-1">Nom et prénoms <span class="req">*</span>
+      <input id="p-nom" data-s="parent" data-f="nom" autocomplete="name" placeholder="Ex. KOUAME Aya Marie">
+    </label>
+    <label class="f">Vous êtes <span class="req">*</span>
+      <select id="p-lien" data-s="parent" data-f="lien">
+        <option value="">Choisir…</option><option>Père</option><option>Mère</option><option>Tuteur / Tutrice</option><option>Autre</option>
+      </select>
+    </label>
+    <label class="f">Téléphone (WhatsApp) <span class="req">*</span>
+      <input id="p-tel" data-s="parent" data-f="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex. 07 00 00 00 00">
+    </label>
+    <label class="f">Ville <span class="req">*</span>
+      <input id="p-ville" data-s="parent" data-f="ville" autocomplete="address-level2" placeholder="Ex. Abidjan">
+    </label>
+    <label class="f">Quartier <span class="req">*</span>
+      <input id="p-quartier" data-s="parent" data-f="quartier" placeholder="Ex. Abobo Akeikoi">
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h navy">2 · Votre / vos enfant(s)</div>
+  <div class="card-b">
+    <p class="hint">Ajoutez chaque enfant suivi par un répétiteur EDUFORCI.</p>
+    <div id="enfants"></div>
+    <button type="button" class="btn line" data-act="addEnf">+ Ajouter un autre enfant</button>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h navy">3 · Répétiteur(s) à évaluer</div>
+  <div class="card-b">
+    <p class="hint">Si <b>deux répétiteurs</b> suivent votre enfant (un <b>littéraire</b> et un <b>scientifique</b>), ajoutez-les tous les deux : il y a une évaluation par répétiteur.</p>
+  </div>
+</section>
+
+<div id="reps"></div>
+<button type="button" class="btn line" data-act="addRep" id="addRep">+ Ajouter un autre répétiteur (littéraire / scientifique)</button>
+
+<style>
+.crit{padding:12px 0;border-top:1px solid var(--line)}
+.crit:first-of-type{border-top:0}
+.crit .t{font-weight:800;font-size:15px}
+.crit .t i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy2);font-size:12px;margin-right:6px}
+.crit .d{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pill{position:relative;display:block;margin:0}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:block;text-align:center;padding:10px 0;border:1.5px solid var(--line);border-radius:10px;font-weight:800;background:#fff;font-size:15px}
+.pill input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--navy2);box-shadow:inset 0 0 0 2px var(--navy)}
+.pill input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mut);background:#fafbff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.legend b{color:var(--navy)}
+.glob{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.glob .pill span{font-size:14px;padding:11px 4px}
+.yn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.yn:first-of-type{border-top:0}
+.yn .q{font-size:14px;font-weight:600;flex:1}
+.yn .pills{grid-template-columns:repeat(2,64px)}
+h3.sec{margin:16px 0 6px;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.rappel{background:var(--gold2);border:2px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0}
+.rappel b{color:var(--navy)}
+.err{background:#fdecea;border:1.5px solid var(--bad);color:var(--bad);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.err ul{margin:6px 0 0 18px;padding:0}
+</style>
+
+<section class="card">
+  <div class="card-h gold">4 · Signature du parent / client</div>
+  <div class="card-b">
+    <label class="chk" style="display:flex;align-items:flex-start;border-radius:12px">
+      <input type="checkbox" id="certifie" data-s="top" data-f="certifie" style="margin-top:2px;flex:none">
+      <span style="font-weight:600">Je certifie que les informations ci-dessus sont exactes et que cette évaluation reflète mon appréciation sincère.</span>
+    </label>
+    <div class="grid two" style="margin-top:12px">
+      <label class="f" style="grid-column:1/-1">Signature : tapez votre nom complet <span class="req">*</span>
+        <input id="signature" data-s="top" data-f="signature" placeholder="Votre nom et prénoms" style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:20px">
+      </label>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Fait à <b id="faitA">…</b>, le <b id="faitLe"></b></p>
+  </div>
+</section>
+
+<div class="rappel"><b>Rappel important</b> — Votre retour trimestriel sur la qualité des prestations du répétiteur nous aide à garantir un accompagnement de qualité et à améliorer continuellement nos services. <b>Merci pour votre collaboration !</b></div>
+
+<div id="erreurs" class="err" role="alert" hidden></div>
+
+<button type="button" class="btn main" data-act="valider">Valider ma fiche</button>
+
+<style>
+.recap{margin-top:16px;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:14px}
+.recap h2{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.recap ol{margin:8px 0 12px;padding-left:20px;font-size:14px}
+.recap textarea{font-size:13px;min-height:200px;background:#fafbff}
+a.wa{display:block;text-align:center;text-decoration:none;background:#128c4a;color:#fff;font-weight:800;font-size:18px;padding:16px;border-radius:14px;margin:10px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:22px;border-top:3px solid var(--gold);padding-top:12px}
+.foot b{color:var(--navy)}
+.reset{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;margin-top:10px}
+</style>
+<section id="recap" class="recap" hidden>
+  <h2>Votre fiche est prête</h2>
+  <p class="hint" style="margin-bottom:0">1. Touchez le bouton vert : WhatsApp s'ouvre avec votre fiche déjà écrite.<br>2. Dans WhatsApp, touchez <b>Envoyer</b>. C'est terminé.</p>
+  <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Envoyer ma fiche sur WhatsApp</a>
+  <div class="row2">
+    <button type="button" class="btn gold" data-act="copier">Copier le message</button>
+    <button type="button" class="btn line" data-act="modifier" style="width:auto">Modifier</button>
+  </div>
+  <p id="copieMsg" class="hint" style="margin:8px 0 0" aria-live="polite"></p>
+  <label class="f" style="margin-top:8px">Aperçu du message
+    <textarea id="msg" readonly></textarea>
+  </label>
+  <p class="hint" style="margin:8px 0 0">WhatsApp ne s'ouvre pas ? Copiez le message et envoyez-le au <b id="numAff"></b>, ou par e-mail à <b>eduforci.formation@gmail.com</b>.</p>
+</section>
+
+<footer class="foot">
+  <b>EDUFORCI</b> · L'art d'accompagner la réussite scolaire<br>
+  Côte d'Ivoire – Abidjan, Abobo Akeikoi<br>
+  Tél. : 07 47 32 73 09 · eduforci.formation@gmail.com · www.eduforci.ci<br>
+  <button type="button" class="reset" data-act="reset">Effacer et recommencer une nouvelle fiche</button>
+</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var WA='2250747327309', WA_AFF='07 47 32 73 09', KEY='eduforci-fiche-eval-v1';
+var CRITERES=[
+ ['Assiduité et ponctualité','Respecte les horaires et ne manque pas les séances.'],
+ ['Préparation des cours','Les cours sont bien préparés et adaptés au niveau de l\u2019élève.'],
+ ['Qualité de l\u2019enseignement','Explique clairement et utilise des méthodes efficaces.'],
+ ['Sens de motivation','Encourage l\u2019élève et le motive à progresser.'],
+ ['Suivi et communication','Informe le parent sur les progrès et difficultés de l\u2019élève.'],
+ ['Comportement et attitude','Respectueux, courtois et professionnel.'],
+ ['Résultats et progrès de l\u2019élève','L\u2019élève progresse grâce à son accompagnement.']
+];
+var NOTES=[5,4,3,2,1], LIB={5:'Excellent',4:'Très bien',3:'Bien',2:'Passable',1:'À améliorer'};
+var GLOBALS=['Excellent','Très bien','Bien','Passable','À améliorer'];
+var OUINON=[
+ ['regulier','Les séances ont-elles lieu régulièrement, comme convenu ?'],
+ ['fiche','La fiche de suivi des séances est-elle signée à chaque séance ?'],
+ ['recommande','Recommanderiez-vous ce répétiteur à d\u2019autres parents ?'],
+ ['continuer','Souhaitez-vous continuer avec ce répétiteur le trimestre prochain ?']
+];
+var DOMAINES=['Littéraire','Scientifique','Littéraire et scientifique','Autre'];
+var uid=1, S=null;
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function nid(){return uid++}
+function newEnf(){return {id:nid(),nom:'',classe:'',ecole:''}}
+function newRep(){return {id:nid(),nom:'',tel:'',domaine:'',matieres:'',enfants:[],notes:{},glob:'',oui:{},comm:''}}
+function anneeDef(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1;return m>=9?y+'-'+(y+1):(y-1)+'-'+y}
+function trimDef(){var m=new Date().getMonth()+1;return m>=9&&m<=12?'Trimestre 1':(m>=1&&m<=3?'Trimestre 2':'Trimestre 3')}
+function defaults(){return {annee:anneeDef(),trimestre:trimDef(),parent:{nom:'',lien:'',tel:'',ville:'',quartier:''},enfants:[newEnf()],reps:[newRep()],signature:'',certifie:false}}
+function dateFr(){return new Date().toLocaleDateString('fr-FR')}
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({S:S,uid:uid}))}catch(e){}
+}
+function childLabel(c,i){return (c.nom&&c.nom.trim())||('Enfant '+(i+1))}
+
+function renderEnfants(){
+  $('#enfants').innerHTML=S.enfants.map(function(c,i){
+    return '<div class="sub" data-box="'+c.id+'"><div class="sub-h"><span>Enfant '+(i+1)+'</span>'+
+      (S.enfants.length>1?'<button type="button" class="btn small" data-act="delEnf" data-id="'+c.id+'">Retirer</button>':'')+'</div>'+
+      '<div class="grid two">'+
+      '<label class="f" style="grid-column:1/-1">Nom et prénoms de l\u2019enfant <span class="req">*</span><input data-s="enf" data-id="'+c.id+'" data-f="nom" value="'+esc(c.nom)+'" placeholder="Ex. KOUAME Yao"></label>'+
+      '<label class="f">Classe / niveau <span class="req">*</span><input data-s="enf" data-id="'+c.id+'" data-f="classe" value="'+esc(c.classe)+'" placeholder="Ex. 3ème, CM2, Terminale D"></label>'+
+      '<label class="f">École fréquentée<input data-s="enf" data-id="'+c.id+'" data-f="ecole" value="'+esc(c.ecole)+'" placeholder="Nom de l\u2019école"></label>'+
+      '</div></div>';
+  }).join('');
+}
+
+function pill(name,val,checked,attrs,text,sr){
+  return '<label class="pill"><input type="radio" name="'+name+'" value="'+esc(val)+'" '+attrs+(checked?' checked':'')+(sr?' aria-label="'+esc(sr)+'"':'')+'><span>'+text+'</span></label>';
+}
+
+function renderReps(){
+  var multi=S.enfants.length>1;
+  $('#reps').innerHTML=S.reps.map(function(r,i){
+    var h='<section class="card" data-rep="'+r.id+'"><div class="card-h navy"><span>Répétiteur n°'+(i+1)+(r.domaine?' · '+esc(r.domaine):'')+'</span>'+
+      (S.reps.length>1?'<button type="button" class="btn small" data-act="delRep" data-id="'+r.id+'">Retirer</button>':'')+'</div><div class="card-b">';
+    h+='<div class="grid two">'+
+      '<label class="f" style="grid-column:1/-1">Nom et prénoms du répétiteur <span class="req">*</span><input data-s="rep" data-id="'+r.id+'" data-f="nom" value="'+esc(r.nom)+'" placeholder="Ex. M. TRAORE Issa"></label>'+
+      '<label class="f">Domaine <span class="req">*</span><select data-s="rep" data-id="'+r.id+'" data-f="domaine"><option value="">Choisir…</option>'+
+        DOMAINES.map(function(d){return '<option'+(r.domaine===d?' selected':'')+'>'+d+'</option>'}).join('')+'</select></label>'+
+      '<label class="f">Téléphone du répétiteur<input type="tel" inputmode="tel" data-s="rep" data-id="'+r.id+'" data-f="tel" value="'+esc(r.tel)+'" placeholder="Facultatif"></label>'+
+      '<label class="f" style="grid-column:1/-1">Matière(s) enseignée(s)<input data-s="rep" data-id="'+r.id+'" data-f="matieres" value="'+esc(r.matieres)+'" placeholder="Ex. Maths, Physique-Chimie"></label>'+
+      '</div>';
+    if(multi){
+      h+='<h3 class="sec">Enfant(s) suivi(s) par ce répétiteur <span class="req" style="color:var(--bad)">*</span></h3><div class="checks">'+
+        S.enfants.map(function(c,k){
+          return '<label class="chk"><input type="checkbox" data-s="repenf" data-id="'+r.id+'" data-c="'+c.id+'"'+(r.enfants.indexOf(c.id)>-1?' checked':'')+'><span data-cl="'+c.id+'">'+esc(childLabel(c,k))+'</span></label>';
+        }).join('')+'</div>';
+    }
+    h+='<h3 class="sec">Évaluation trimestrielle</h3>'+
+      '<div class="legend"><span><b>5★</b> Excellent</span><span><b>4★</b> Très bien</span><span><b>3★</b> Bien</span><span><b>2★</b> Passable</span><span><b>1★</b> À améliorer</span></div>';
+    CRITERES.forEach(function(c,k){
+      h+='<div class="crit"><div class="t"><i>'+(k+1)+'</i>'+esc(c[0])+' <span class="req" style="color:var(--bad)">*</span></div><div class="d">'+esc(c[1])+'</div><div class="pills" role="radiogroup" aria-label="'+esc(c[0])+'">'+
+        NOTES.map(function(n){return pill('n_'+r.id+'_'+k,n,r.notes[k]===n,'data-s="note" data-id="'+r.id+'" data-k="'+k+'"',n+'★',n+' étoiles, '+LIB[n])}).join('')+'</div></div>';
+    });
+    h+='<h3 class="sec">Appréciation globale <span style="color:var(--bad)">*</span></h3><div class="glob">'+
+      GLOBALS.map(function(g){return pill('g_'+r.id,g,r.glob===g,'data-s="glob" data-id="'+r.id+'"',esc(g))}).join('')+'</div>';
+    h+='<h3 class="sec">Quelques questions</h3>';
+    OUINON.forEach(function(q){
+      h+='<div class="yn"><div class="q">'+esc(q[1])+'</div><div class="pills">'+
+        pill('o_'+r.id+'_'+q[0],'oui',r.oui[q[0]]==='oui','data-s="oui" data-id="'+r.id+'" data-k="'+q[0]+'"','Oui')+
+        pill('o_'+r.id+'_'+q[0],'non',r.oui[q[0]]==='non','data-s="oui" data-id="'+r.id+'" data-k="'+q[0]+'"','Non')+'</div></div>';
+    });
+    h+='<label class="f" style="margin-top:12px">Commentaires et suggestions<textarea data-s="rep" data-id="'+r.id+'" data-f="comm" placeholder="Vos remarques pour ce répétiteur (facultatif)">'+esc(r.comm)+'</textarea></label>';
+    h+='</div></section>';
+    return h;
+  }).join('');
+  $('#addRep').hidden=S.reps.length>=4;
+}
+
+function fillStatic(){
+  var an=$('#annee'),y=new Date().getFullYear(),opts=[];
+  for(var a=y-1;a<=y+1;a++)opts.push(a+'-'+(a+1));
+  if(opts.indexOf(S.annee)<0)opts.push(S.annee);
+  an.innerHTML=opts.map(function(o){return '<option'+(o===S.annee?' selected':'')+'>'+o+'</option>'}).join('');
+  $('#trimestre').value=S.trimestre;
+  ['nom','lien','tel','ville','quartier'].forEach(function(f){var el=$('[data-s="parent"][data-f="'+f+'"]');if(el)el.value=S.parent[f]||''});
+  $('#signature').value=S.signature||'';
+  $('#certifie').checked=!!S.certifie;
+  $('#faitLe').textContent=dateFr();
+  $('#numAff').textContent=WA_AFF;
+  majFaitA();
+}
+function majFaitA(){$('#faitA').textContent=(S.parent.ville&&S.parent.ville.trim())||'…'}
+function refreshChildLabels(){
+  S.enfants.forEach(function(c,i){$$('[data-cl="'+c.id+'"]').forEach(function(el){el.textContent=childLabel(c,i)})});
+}
+function repById(id){return S.reps.filter(function(r){return String(r.id)===String(id)})[0]}
+function enfById(id){return S.enfants.filter(function(c){return String(c.id)===String(id)})[0]}
+
+function onField(e){
+  var t=e.target,s=t.dataset&&t.dataset.s;if(!s)return;
+  var o;
+  if(s==='top'){S[t.dataset.f]=(t.type==='checkbox')?t.checked:t.value}
+  else if(s==='parent'){S.parent[t.dataset.f]=t.value;if(t.dataset.f==='ville')majFaitA()}
+  else if(s==='enf'){o=enfById(t.dataset.id);if(o){o[t.dataset.f]=t.value;if(t.dataset.f==='nom')refreshChildLabels()}}
+  else if(s==='rep'){o=repById(t.dataset.id);if(o){o[t.dataset.f]=t.value;if(t.dataset.f==='domaine'&&e.type==='change')renderReps()}}
+  else if(s==='note'){o=repById(t.dataset.id);if(o)o.notes[t.dataset.k]=+t.value}
+  else if(s==='glob'){o=repById(t.dataset.id);if(o)o.glob=t.value}
+  else if(s==='oui'){o=repById(t.dataset.id);if(o)o.oui[t.dataset.k]=t.value}
+  else if(s==='repenf'){o=repById(t.dataset.id);if(o){var c=+t.dataset.c,k=o.enfants.indexOf(c);if(t.checked&&k<0)o.enfants.push(c);if(!t.checked&&k>-1)o.enfants.splice(k,1)}}
+  save();
+}
+
+function validate(){
+  var er=[],p=S.parent;
+  if(!p.nom.trim())er.push('Votre nom et prénoms');
+  if(!p.lien)er.push('Votre lien avec l\u2019enfant (père, mère, tuteur…)');
+  if(!p.tel.trim())er.push('Votre numéro de téléphone');
+  if(!p.ville.trim())er.push('Votre ville');
+  if(!p.quartier.trim())er.push('Votre quartier');
+  S.enfants.forEach(function(c,i){
+    if(!c.nom.trim())er.push('Enfant '+(i+1)+' : nom et prénoms');
+    if(!c.classe.trim())er.push('Enfant '+(i+1)+' : classe / niveau');
+  });
+  S.reps.forEach(function(r,i){
+    var n='Répétiteur '+(i+1)+' : ';
+    if(!r.nom.trim())er.push(n+'nom et prénoms');
+    if(!r.domaine)er.push(n+'domaine (littéraire, scientifique…)');
+    if(S.enfants.length>1&&!r.enfants.length)er.push(n+'choisissez l\u2019enfant ou les enfants suivis');
+    var manq=0;CRITERES.forEach(function(c,k){if(!r.notes[k])manq++});
+    if(manq)er.push(n+manq+' critère(s) sans note');
+    if(!r.glob)er.push(n+'appréciation globale');
+  });
+  if(!S.certifie)er.push('Cochez la case de certification');
+  if(!S.signature.trim())er.push('Votre signature (nom complet)');
+  return er;
+}
+
+function enfantsDe(r){
+  var ids=r.enfants.length?r.enfants:(S.enfants.length===1?[S.enfants[0].id]:[]);
+  return S.enfants.filter(function(c){return ids.indexOf(c.id)>-1}).map(function(c){return c.nom.trim()+' ('+c.classe.trim()+')'}).join(', ');
+}
+function message(){
+  var p=S.parent,L=[];
+  L.push('*FICHE D\u2019ÉVALUATION DU RÉPÉTITEUR — EDUFORCI*');
+  L.push('Année scolaire '+S.annee+' · '+S.trimestre);
+  L.push('');
+  L.push('*PARENT / CLIENT*');
+  L.push('Nom : '+p.nom.trim());
+  L.push('Qualité : '+p.lien);
+  L.push('Téléphone : '+p.tel.trim());
+  L.push('Ville : '+p.ville.trim()+' · Quartier : '+p.quartier.trim());
+  L.push('');
+  L.push('*ENFANT(S)*');
+  S.enfants.forEach(function(c,i){L.push((i+1)+'. '+c.nom.trim()+' — '+c.classe.trim()+(c.ecole.trim()?' — '+c.ecole.trim():''))});
+  S.reps.forEach(function(r,i){
+    L.push('');
+    L.push('*RÉPÉTITEUR '+(i+1)+' — '+r.domaine.toUpperCase()+'*');
+    L.push('Nom : '+r.nom.trim()+(r.tel.trim()?' · Tél : '+r.tel.trim():''));
+    if(r.matieres.trim())L.push('Matière(s) : '+r.matieres.trim());
+    var e=enfantsDe(r);if(e)L.push('Enfant(s) suivi(s) : '+e);
+    L.push('Évaluation :');
+    CRITERES.forEach(function(c,k){L.push((k+1)+'. '+c[0]+' : '+r.notes[k]+'★ ('+LIB[r.notes[k]]+')')});
+    L.push('Appréciation globale : *'+r.glob+'*');
+    OUINON.forEach(function(q){L.push('• '+q[1]+' '+(r.oui[q[0]]==='oui'?'OUI':r.oui[q[0]]==='non'?'NON':'—'))});
+    if(r.comm.trim())L.push('Commentaires : '+r.comm.trim());
+  });
+  L.push('');
+  L.push('*SIGNATURE*');
+  L.push('Je certifie que ces informations sont exactes.');
+  L.push('Signé : '+S.signature.trim());
+  L.push('Fait à '+p.ville.trim()+', le '+dateFr());
+  return L.join('\n');
+}
+
+function valider(){
+  var er=validate(),box=$('#erreurs');
+  if(er.length){
+    box.innerHTML='<b>Il manque encore :</b><ul>'+er.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+    box.hidden=false;$('#recap').hidden=true;
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  box.hidden=true;
+  var m=message();
+  $('#msg').value=m;
+  $('#waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  $('#copieMsg').textContent='';
+  $('#recap').hidden=false;
+  $('#recap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function copier(){
+  var ta=$('#msg'),ok=false;
+  function fini(b){$('#copieMsg').textContent=b?'Message copié. Collez-le dans WhatsApp.':'Copie impossible : touchez le texte ci-dessous, sélectionnez tout et copiez.'}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){fini(true)},function(){fallback()});return;
+    }
+  }catch(e){}
+  fallback();
+  function fallback(){
+    try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand('copy')}catch(e){ok=false}
+    fini(ok);
+  }
+}
+
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;
+  var a=b.dataset.act;
+  if(a==='addEnf'){if(S.enfants.length<8){S.enfants.push(newEnf());renderEnfants();renderReps();save()}}
+  else if(a==='delEnf'){var id=+b.dataset.id;S.enfants=S.enfants.filter(function(c){return c.id!==id});S.reps.forEach(function(r){r.enfants=r.enfants.filter(function(x){return x!==id})});renderEnfants();renderReps();save()}
+  else if(a==='addRep'){if(S.reps.length<4){var r=newRep();if(S.reps.length===1){var d=S.reps[0].domaine;r.domaine=d==='Littéraire'?'Scientifique':(d==='Scientifique'?'Littéraire':'')}S.reps.push(r);renderReps();save();var el=$('[data-rep="'+r.id+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}}
+  else if(a==='delRep'){var rid=+b.dataset.id;S.reps=S.reps.filter(function(r){return r.id!==rid});renderReps();save()}
+  else if(a==='valider')valider();
+  else if(a==='modifier'){$('#recap').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='copier')copier();
+  else if(a==='reset'){
+    if(!document.getElementById('confirmReset')){
+      b.insertAdjacentHTML('afterend','<span id="confirmReset" style="display:block;margin-top:8px">Tout effacer ? <button type="button" class="btn small" data-act="reset2">Oui, effacer</button></span>');
+    }
+  }
+  else if(a==='reset2'){try{localStorage.removeItem(KEY)}catch(x){} S=defaults();boot2();var c=$('#confirmReset');if(c)c.remove();$('#recap').hidden=true;$('#erreurs').hidden=true;window.scrollTo({top:0})}
+});
+
+function boot2(){fillStatic();renderEnfants();renderReps();save()}
+function start(d){
+  var ok=false;
+  if(d&&d.S&&d.S.parent){S=d.S;uid=d.uid||50;ok=true}
+  if(!ok){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.S&&x.S.parent){S=x.S;uid=x.uid||50;ok=true}}catch(e){}}
+  if(!ok)S=defaults();
+  boot2();
+  try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){return {S:S,uid:uid}})}catch(e){}
+}
+try{
+  if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);
+  else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+}catch(e){start({})}
+})();
+</script>
+</body>
+</html>
