@@ -436,6 +436,13 @@
       "Ponemos a disposición de los centros educativos profesores cualificados.", "نضع تحت تصرّف المؤسسات التعليمية معلّمين مؤهَّلين.", "我们为学校提供合格的教师。"
     ],
     "Découvrir": ["Discover", "Entdecken", "Descubrir", "اكتشفوا", "了解更多"],
+    "Découvrir": ["Discover", "Entdecken", "Descubrir", "اكتشفوا", "了解更多"],
+    "💼 EGS – Logiciel scolaire": ["💼 EGS – School software", "💼 EGS – Schulsoftware", "💼 EGS – Software escolar", "💼 EGS – برنامج المدارس", "💼 EGS – 学校软件"],
+    "Nouveau": ["New", "Neu", "Nuevo", "جديد", "新"],
+    "EGS : gestion scolaire et universitaire": ["EGS: school and university management", "EGS: Schul- und Hochschulverwaltung", "EGS: gestión escolar y universitaria", "EGS: إدارة المدارس والجامعات", "EGS：学校与大学管理"],
+    "Notre logiciel pour gérer votre école ou votre université : élèves, notes, bulletins, paiements et emplois du temps. Disponible dès maintenant.": ["Our software to manage your school or university: students, grades, report cards, payments and timetables. Available now.", "Unsere Software zur Verwaltung Ihrer Schule oder Universität: Schüler, Noten, Zeugnisse, Zahlungen und Stundenpläne. Jetzt verfügbar.", "Nuestro software para gestionar su escuela o universidad: alumnos, notas, boletines, pagos y horarios. Disponible ya.", "برنامجنا لإدارة مدرستكم أو جامعتكم: التلاميذ والنقاط وكشوف النقاط والمدفوعات وجداول الحصص. متاح الآن.", "我们用于管理学校或大学的软件：学生、成绩、成绩单、缴费和课程表。现已推出。"],
+    "Découvrir EGS": ["Discover EGS", "EGS entdecken", "Descubrir EGS", "اكتشفوا EGS", "了解 EGS"],
+    "🆕 Nouveau : EGS, le logiciel de gestion scolaire et universitaire, est disponible sur egs.eduforci.com": ["🆕 New: EGS, the school and university management software, is now available at egs.eduforci.com", "🆕 Neu: EGS, die Software für Schul- und Hochschulverwaltung, ist jetzt unter egs.eduforci.com verfügbar", "🆕 Nuevo: EGS, el software de gestión escolar y universitaria, ya está disponible en egs.eduforci.com", "🆕 جديد: برنامج EGS لإدارة المدارس والجامعات متاح الآن على egs.eduforci.com", "🆕 新：学校与大学管理软件 EGS 现已在 egs.eduforci.com 上线"],
     "Cours d'alphabétisation": ["Literacy classes", "Alphabetisierungskurse", "Clases de alfabetización", "دروس محو الأمية", "扫盲课程"],
     "Lecture, écriture et calcul de base pour enfants, jeunes et adultes.": [
       "Basic reading, writing and arithmetic for children, young people and adults.",
@@ -839,7 +846,7 @@
     }
   }
 
-  function demarrer() {
+ function demarrer() {
     titreOrigine = document.title;
     styleLangue();
     creerSelecteur();
@@ -851,3 +858,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
   else demarrer();
 })();
+
