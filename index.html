@@ -81,6 +81,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <div class="header-marquee" aria-hidden="true">
 <div class="marquee-track">
 <span>Bienvenue sur EDUFORCI – Trouvez rapidement un enseignant qualifié partout en Côte d'Ivoire.📞 Infoline : 0507938547 / 0153109586 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Des enseignants vérifiés et certifiés, pour la réussite de vos enfants.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🆕 Nouveau : EGS, le logiciel de gestion scolaire et universitaire, est disponible sur egs.eduforci.com&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
 </div>
 </div>
 
@@ -288,7 +289,6 @@ document.getElementById("formRechercheVille").addEventListener("submit", functio
 <div class="teacher-grid" id="listeEnseignantsAccueil">
 
 <p style="grid-column:1/-1;text-align:center;color:#999;">Chargement des enseignants...</p>
-
 </div>
 
 <div style="text-align:center;margin-top:35px;">
@@ -386,6 +386,13 @@ fetch("sections-accueil-2.html").then(r=>r.ok?r.text():"").then(h=>{document.get
 <a href="inscription-parent.html" class="btn">S'inscrire</a>
 </div>
 
+<div class="service-card">
+<i class="fas fa-laptop-code"></i>
+<h2>EGS : gestion scolaire et universitaire</h2>
+<p>Notre logiciel pour gérer votre école ou votre université : élèves, notes, bulletins, paiements et emplois du temps. Disponible dès maintenant.</p>
+<a href="https://egs.eduforci.com" target="_blank" rel="noopener" class="btn">Découvrir EGS</a>
+</div>
+
 </section>
 
 <section class="gallery" style="max-width:1200px;margin:20px auto 60px;padding:0 20px;">
@@ -412,8 +419,7 @@ fetch("sections-accueil-2.html").then(r=>r.ok?r.text():"").then(h=>{document.get
     <img loading="lazy" decoding="async" src="eleves.jpg" alt="Nos élèves" class="gallery-img">
     <h3>Nos élèves</h3>
 </div>
-    
-<div class="gallery-card">
+    <div class="gallery-card">
     <img loading="lazy" decoding="async" src="activites.jpg" alt="Nos activités" class="gallery-img">
     <h3>Nos activités</h3>
 </div>
@@ -622,7 +628,7 @@ chargerEnseignantsAccueil();
 <a href="connexion-etablissement.html">Établissements</a>
 
 <a href="services.html">Services</a>
-
+<a href="https://egs.eduforci.com" target="_blank" rel="noopener">💼 EGS – Logiciel scolaire <span style="background:#FDB813;color:#05204E;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;">Nouveau</span></a>
 <a href="galerie.html">Galerie</a>
 
 <a href="contact.html">Contact</a>
