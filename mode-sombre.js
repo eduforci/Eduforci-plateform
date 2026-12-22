@@ -17,7 +17,6 @@
     regle(".hero .overlay", "background:transparent!important") +
     regle(".quick-access,.communes-accueil,.teachers-preview,.services,.gallery,.contact-section,.contact-form", "background:transparent!important") +
     regle("header,.navbar,.side-menu", "background:#0f1a30!important") +
-    regle(".logo img,.side-menu img", "background:#fff;border-radius:10px;padding:4px") +
     regle("#menuBtn,#closeBtn,.side-menu a,.side-menu h4", "color:#dce7ff!important") +
     regle(".card,.service-card,.gallery-card,.contact-card,.teacher-card,.recherche-ville-form", "background:rgba(22,32,51,.94)!important;border-color:#2a3a5c!important") +
     regle("h2,h3,h4", "color:#dce7ff!important") +
