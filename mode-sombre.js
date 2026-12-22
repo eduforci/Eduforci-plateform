@@ -46,3 +46,46 @@
     document.body.appendChild(b);
   });
 })();
+
+/* Fonds clairs restants + titre coupé */
+(function () {
+  var racine = document.documentElement, attente;
+  var style = document.createElement("style");
+  style.textContent =
+    ".hero{height:auto!important;min-height:80vh;box-sizing:border-box;padding-bottom:40px}" +
+    "html.sombre .fond-clair{background:#162033!important;border-color:#2a3a5c!important}" +
+    "html.sombre .texte-fonce{color:#c3cde0!important}";
+  document.head.appendChild(style);
+
+  function clarte(c) {
+    var v = c.match(/[\d.]+/g);
+    if (!v || (v.length > 3 && +v[3] < 0.5)) return null;
+    return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2];
+  }
+  function analyser() {
+    if (!racine.classList.contains("sombre")) return;
+    document.querySelectorAll("body *").forEach(function (el) {
+      if (el.closest(".wa-widget,#boutonTheme,svg")) return;
+      var s = getComputedStyle(el);
+      var fond = clarte(s.backgroundColor);
+      var degrade = s.backgroundImage.indexOf("url(") < 0 ? s.backgroundImage.match(/rgba?\([^)]*\)/g) : null;
+      var degradeClair = degrade && degrade.every(function (c) { return clarte(c) > 200; });
+      if ((fond > 200 || degradeClair) && el.offsetWidth > 40 && el.offsetHeight > 30) el.classList.add("fond-clair");
+      var texte = clarte(s.color);
+      if (texte !== null && texte < 130 && !(fond > 100)) el.classList.add("texte-fonce");
+    });
+  }
+  function relancer() { clearTimeout(attente); attente = setTimeout(analyser, 150); }
+  function degagerTitre() {
+    var entete = document.querySelector("header"), hero = document.querySelector(".hero");
+    if (!entete || !hero) return;
+    hero.style.paddingTop = "";
+    var recouvre = entete.getBoundingClientRect().bottom + window.scrollY - (hero.getBoundingClientRect().top + window.scrollY);
+    hero.style.paddingTop = Math.max(recouvre, 0) + 30 + "px";
+  }
+  window.addEventListener("load", function () {
+    degagerTitre(); relancer();
+    new MutationObserver(relancer).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(relancer).observe(racine, { attributes: true, attributeFilter: ["class"] });
+  });
+})();
