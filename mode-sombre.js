@@ -65,7 +65,7 @@
   function analyser() {
     if (!racine.classList.contains("sombre")) return;
     document.querySelectorAll("body *").forEach(function (el) {
-      if (el.closest(".wa-widget,#boutonTheme,svg")) return;
+      if (el.closest(".header-marquee,.wa-widget,#boutonTheme,svg")) return;
       var s = getComputedStyle(el);
       var fond = clarte(s.backgroundColor);
       var degrade = s.backgroundImage.indexOf("url(") < 0 ? s.backgroundImage.match(/rgba?\([^)]*\)/g) : null;
