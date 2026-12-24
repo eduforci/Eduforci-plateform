@@ -13,6 +13,8 @@
   var PROF = "👨\u200d🏫";
 
   var DICO = {
+        "Soutien scolaire : trouver l'enseignant idéal à Abidjan et partout en Côte d'Ivoire.": ["Tutoring: find the ideal teacher in Abidjan and all across Côte d'Ivoire.", "Nachhilfe: Finden Sie die ideale Lehrkraft in Abidjan und in ganz Côte d'Ivoire.", "Apoyo escolar: encuentre al profesor ideal en Abiyán y en toda Costa de Marfil.", "الدعم المدرسي: اعثروا على المعلّم المثالي في أبيدجان وفي جميع أنحاء كوت ديفوار.", "课业辅导：在阿比让及科特迪瓦各地找到理想的老师。"],
+    "Soutien scolaire • Cours à domicile • Cours en ligne • Cours d'alphabétisation • Préparation CEPE • BEPC • BAC • Préparation aux concours": ["Tutoring • Home lessons • Online lessons • Literacy classes • CEPE • BEPC • BAC preparation • Competitive exam preparation", "Nachhilfe • Unterricht zu Hause • Online-Unterricht • Alphabetisierungskurse • Vorbereitung auf CEPE • BEPC • BAC • Vorbereitung auf Auswahlprüfungen", "Apoyo escolar • Clases a domicilio • Clases en línea • Clases de alfabetización • Preparación CEPE • BEPC • BAC • Preparación para oposiciones", "الدعم المدرسي • دروس منزلية • دروس عبر الإنترنت • دروس محو الأمية • التحضير لشهادة CEPE • BEPC • BAC • التحضير للمسابقات", "课业辅导 • 上门授课 • 在线课程 • 扫盲课程 • CEPE • BEPC • BAC 备考 • 招录考试备考"],
     "Tableau de bord Enseignant | EDUFORCI": ["Teacher Dashboard | EDUFORCI", "Dashboard Lehrkraft | EDUFORCI", "Panel del profesor | EDUFORCI", "لوحة تحكم المعلّم | EDUFORCI", "教师控制面板 | EDUFORCI"],
     "🏠 Tableau de bord": ["🏠 Dashboard", "🏠 Dashboard", "🏠 Panel de control", "🏠 لوحة التحكم", "🏠 控制面板"],
     "👤 Mon profil": ["👤 My profile", "👤 Mein Profil", "👤 Mi perfil", "👤 ملفي الشخصي", "👤 我的资料"],
