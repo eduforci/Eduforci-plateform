@@ -18,15 +18,15 @@ section{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .txt{border-left:4px solid var(--hi);padding-left:12px}
 label{display:block;padding:8px 0}
 button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:8px;background:var(--acc);color:var(--card);cursor:pointer}
-textarea{width:100%;min-height:180px;font:inherit;padding:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.temps{font-weight:700;font-size:1.2rem;margin:8px 0}
 .mut{color:var(--mut);font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
-<a href="services.html" style="color:var(--acc)">Retour aux services</a>
 <h1>Quel est votre niveau d’anglais ?</h1>
-<p class="mut">Trois épreuves : reading, listening, writing. Environ 15 minutes.</p>
+<p class="mut">Trois épreuves : reading, listening, writing. Moins de 30 minutes. Reading : 60 s par question. Listening : 3 écoutes, et 4 fois la durée de l’audio pour répondre (30 s au minimum). Writing : 50 s par exercice.</p>
 <div class="scale" id="scale"></div>
 <div id="app"></div>
 </main>
@@ -34,81 +34,31 @@ textarea{width:100%;min-height:180px;font:inherit;padding:10px;background:var(--
 const L=['A1','A2','B1','B2','C1','C2'];
 const TOEFL=['1 – 1,5','2 – 2,5','3 – 3,5','4 – 4,5','5 – 5,5','6'];
 // Chaque ligne : [texte, question, [choix], index de la bonne réponse], de A1 à C2
-// Phrases à remettre en ordre (groupes séparés par /), de A1 à C2
 const R=[
-[
-"I / am / a / student."
-],
-[
-"Yesterday / we / visited / our / grandparents."
-],
-[
-"I have lived / in this town / since / I was a child."
-],
-[
-"Although it was raining, / we decided / to walk / to school."
-],
-[
-"Had I known / about the meeting, / I would have / arrived earlier."
-],
-[
-"Not only did she / win the prize, / but she also / inspired / a whole generation."
-],
-[
-"My mother / is / a nurse."
-],
-[
-"She / is / reading / a book / now."
-],
-[
-"If it rains tomorrow, / we will / stay / at home."
-],
-[
-"The man / who lives next door / has just / bought a new car."
-],
-[
-"No sooner had we / sat down / than / the lights went out."
-],
-[
-"Rarely has a discovery / provoked / such fierce debate / among scholars."
-],
-[
-"The cat / is / under / the table."
-],
-[
-"He / goes / to school / by bike."
-],
-[
-"I was watching television / when / my friend / called me."
-],
-[
-"The report suggests / that more money / should be spent / on education."
-],
-[
-"Were it not for / your support, / this project / would never have succeeded."
-],
-[
-"Much as I admire / his courage, / I cannot / condone / the methods he used."
-],
-[
-"I / like / green / apples."
-],
-[
-"We / did not / play / football / last week."
-],
-[
-"You should drink / more water. / It is / good for you."
-],
-[
-"Despite being tired, / she kept working / until / the task was finished."
-],
-[
-"Only after the results / were published / did the public / realise the danger."
-],
-[
-"So subtle was the change / that / few observers / noticed it / at the time."
-]
-];
+["My name is Awa. I am a student. I go to school by bus.","How does Awa go to school?",["On foot","By bus","By car"],1],
+["The library is closed on Monday. From Tuesday to Friday it opens at 9 a.m.","When can you visit the library?",["Monday at 10","Tuesday at 8","Friday at 10"],2],
+["Koffi had planned to study abroad, but he decided to wait a year so that he could save some money.","Why did Koffi wait?",["To save money","He failed an exam","He disliked travelling"],0],
+["Although remote work saves commuting time, many employees report that it blurs the line between work and private life.","What drawback is mentioned?",["Longer journeys","Lower salaries","Work spilling into personal time"],2],
+["The findings, while promising, should be interpreted with caution, given the small and self-selected sample.","What does the author suggest?",["The results are conclusive","The results may not apply widely","The study should be ignored"],1],
+["Far from settling the debate, the report merely recast old assumptions in the language of innovation.","What is the author’s view of the report?",["It offered little that was new","It ended the debate","It was truly innovative"],0],
+["Tom has a small black dog. It sleeps in the kitchen.", "Where does the dog sleep?", ["In the kitchen", "In the garden", "In the bedroom"], 0],
+["I usually get up at six, but on Sundays I sleep until nine.", "When does the writer get up on Sundays?", ["At nine", "At six", "At seven"], 0],
+["The museum was so crowded that we decided to come back another day.", "Why did they leave?", ["Too many people", "It was closed", "Tickets were sold out"], 0],
+["Sales rose sharply in spring, then levelled off during the summer.", "What happened in summer?", ["Sales stayed stable", "Sales fell quickly", "Sales kept rising"], 0],
+["Few would dispute the policy’s aims; its execution, however, is another matter.", "What does the writer criticise?", ["How the policy was applied", "The goals of the policy", "The people who dispute it"], 0],
+["His apology, such as it was, did little to mend matters.", "How does the writer judge the apology?", ["Inadequate", "Sincere", "Generous"], 0],
+["This is my mother. She is a nurse and she works at a hospital.", "What is the mother’s job?", ["Nurse", "Teacher", "Farmer"], 0],
+["We can’t play football today because it is raining.", "Why can’t they play?", ["Because of the rain", "They have no ball", "It is too late"], 0],
+["She has been teaching here since 2015 and still enjoys every lesson.", "What do we learn?", ["She still teaches here", "She stopped in 2015", "She dislikes teaching"], 0],
+["Unless more volunteers sign up, the festival may have to be cancelled.", "What could save the festival?", ["More volunteers", "Cancelling early", "Fewer visitors"], 0],
+["Hardly had the law been passed when calls for its repeal began.", "When did opposition appear?", ["Almost immediately", "Years later", "Before the vote"], 0],
+["The theory is elegant, which is precisely why its flaws went unnoticed for so long.", "Why were the flaws missed?", ["The theory’s appeal hid them", "Nobody read the theory", "The flaws were recent"], 0],
+["The shop sells bread and milk. It does not sell meat.", "What can you not buy there?", ["Meat", "Bread", "Milk"], 0],
+["Yesterday we visited my uncle and ate rice with fish.", "What did they eat?", ["Rice and fish", "Bread and eggs", "Meat and beans"], 0],
+["You don’t have to wear a uniform on Fridays.", "What is true about Fridays?", ["A uniform is optional", "A uniform is forbidden", "A uniform is required"], 0],
+["Despite having little experience, Ama was offered the job.", "What happened?", ["Ama got an offer", "Ama was rejected", "Ama refused to apply"], 0],
+["The minister stopped short of admitting that mistakes had been made.", "What did the minister do?", ["Did not admit mistakes", "Admitted all mistakes", "Denied being minister"], 0],
+["Such is the pace of change that today’s expertise may be tomorrow’s footnote.", "What is the point?", ["Knowledge dates quickly", "Experts write footnotes", "Change is slowing down"], 0]];
 const S=[
 ["Hello. I have two brothers and one sister.","How many brothers?",["One","Two","Three"],1],
 ["The train to Abidjan will leave at half past four from platform two.","What time does the train leave?",["4:30","3:30","2:04"],0],
@@ -134,71 +84,133 @@ const S=[
 ["The match has been put off until next Saturday.", "What happened to the match?", ["It was postponed", "It was cancelled for good", "It was won"], 0],
 ["If only I had listened to her advice.", "How does the speaker feel?", ["Regretful", "Proud", "Relieved"], 0],
 ["He’s not exactly known for his punctuality.", "What is implied?", ["He is often late", "He is very punctual", "He is famous"], 0]];
-[R,S].forEach(b=>b.forEach((q,i)=>q[4]=i%6));
-const W=["Introduce yourself and your family.","Describe your last weekend.","Describe a difficulty you overcame and what you learned.","Do phones help students learn? Give reasons and examples.","To what extent should governments regulate artificial intelligence? Argue your position.","“Progress always comes at a price.” Discuss, considering counter-arguments."];
-const MIN=[30,60,100,150,220,250];
+// Writing : [phrases à remettre en ordre, autres ordres acceptés], 4 séries de A1 à C2
+const W=[
+[["My name is Koffi."],["Koffi is my name"]],
+[["Yesterday I went to the market with my mother."],["I went to the market with my mother yesterday"]],
+[["I was cooking dinner when the lights went out."],["When the lights went out I was cooking dinner"]],
+[["If I had known about the traffic, I would have taken the train."],["I would have taken the train if I had known about the traffic"]],
+[["Not only did the new policy reduce costs, but it also improved staff morale."]],
+[["Had it not been for her persistence, the project would never have seen the light of day."],["The project would never have seen the light of day had it not been for her persistence"]],
+[["She has a blue bag."]],
+[["We usually play football after school."],["After school we usually play football"]],
+[["I have lived in Abidjan for five years."],["For five years I have lived in Abidjan"]],
+[["Although it was raining heavily, the players refused to stop the match."],["The players refused to stop the match although it was raining heavily"]],
+[["Only after reading the report did I realise how serious the problem was."]],
+[["So convincing was his argument that even his fiercest critics fell silent."]],
+[["The cat is under the table."]],
+[["Can you help me carry these bags?"]],
+[["You should see a doctor if you feel worse."],["If you feel worse you should see a doctor"]],
+[["The house where I grew up has been turned into a hotel."]],
+[["No sooner had we arrived than the meeting was cancelled."]],
+[["Little did they suspect that the decision would come back to haunt them."]],
+[["I am hungry.","I want some rice."]],
+[["It was very hot yesterday.","We stayed at home."],["Yesterday it was very hot we stayed at home"]],
+[["I have never been to Ghana.","I would like to visit it next year."],["I have never been to Ghana next year I would like to visit it"]],
+[["He is said to be an excellent teacher.","His students always speak highly of him."]],
+[["The results were disappointing.","Nevertheless, the team is determined to carry on."],["The results were disappointing the team is nevertheless determined to carry on"]],
+[["Whatever its merits, the proposal is unlikely to win support.","It asks too much of those it claims to help."],["The proposal is unlikely to win support whatever its merits it asks too much of those it claims to help"]]];
 const app=document.getElementById('app'),scale=document.getElementById('scale');
 function bar(n){scale.innerHTML=L.map((l,i)=>`<span class="${i===n?'on':''}">${l}</span>`).join('')}
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 2 questions par niveau, en évitant celles déjà vues sur cet appareil
 function tirage(bank,key){
   let vu=[];try{vu=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
-  const pick=L.flatMap((l,n)=>{const all=mix(bank.filter(q=>q[4]===n));return [...all.filter(q=>!vu.includes(q[0])),...all.filter(q=>vu.includes(q[0]))].slice(0,2)});
-  try{localStorage.setItem(key,JSON.stringify(pick.map(q=>q[0])))}catch(e){}
-  return pick;
+  const pick=L.flatMap((l,n)=>{const all=mix([0,1,2,3].map(k=>k*6+n));return [...all.filter(i=>!vu.includes(i)),...all.filter(i=>vu.includes(i))].slice(0,2)});
+  try{localStorage.setItem(key,JSON.stringify(pick))}catch(e){}
+  return mix(pick).map(i=>bank[i]);
 }
-function ordre(bank,done){
-  const data=mix(tirage(bank,'vu-ordre')).map(q=>{const bons=q[0].includes('/')?q[0].split('/').map(x=>x.trim()).filter(Boolean):q[0].trim().split(/\s+/);
-    let m=mix(bons);for(let k=0;k<9&&m.join(' ')===bons.join(' ');k++)m=mix(bons);return {bons,m,sel:[]}});
-  app.innerHTML='<h2>Reading</h2><p>Touchez les mots dans le bon ordre. Touchez un mot placé pour le retirer.</p>'+data.map((d,i)=>`<section id="s${i}"></section>`).join('')+'<button id="ok">Valider Reading</button><p class="mut" id="msg"></p>';
-  const draw=i=>{const d=data[i],s=document.getElementById('s'+i);
-    const b=(k,on)=>`<button data-k="${k}" data-on="${on}" lang="en" style="margin:4px">${d.m[k]}</button>`;
-    s.innerHTML=`<p class="txt" style="min-height:2.5em">${d.sel.map(k=>b(k,1)).join('')}</p><div>${d.m.map((x,k)=>d.sel.includes(k)?'':b(k,0)).join('')}</div>`;
-    s.querySelectorAll('button').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;d.sel=x.dataset.on==='1'?d.sel.filter(v=>v!==k):[...d.sel,k];draw(i)})};
-  data.forEach((d,i)=>draw(i));
-  document.getElementById('ok').onclick=()=>{
-    if(data.some(d=>d.sel.length<d.m.length)){document.getElementById('msg').textContent='Placez tous les mots de chaque phrase avant de valider.';return}
-    done(data.filter(d=>d.sel.map(k=>d.m[k]).join(' ')===d.bons.join(' ')).length);scrollTo(0,0)};
+// Une question à la fois ; à la fin du temps, on passe à la suivante
+let minuteur;
+function chrono(secondes,fin){
+  const limite=Date.now()+secondes*1000;
+  const tic=()=>{const reste=Math.max(0,Math.ceil((limite-Date.now())/1000));
+    document.getElementById('temps').textContent='⏱ '+reste+' s';
+    if(!reste)fin()};
+  clearInterval(minuteur);minuteur=setInterval(tic,250);tic();
 }
+// Durée estimée de l’extrait en secondes
+const duree=t=>t.split(/\s+/).length/2.3+.5;
 function quiz(bank,name,audio,done){
-  const data=mix(tirage(bank,'vu-'+name)).map(q=>{const c=mix(q[2]);return [q[0],q[1],c,c.indexOf(q[2][q[3]])]});
-  app.innerHTML=`<h2>${name}</h2>`+data.map((q,i)=>`<section>${audio?`<button data-p="${i}">Écouter l’extrait ${i+1}</button>`:`<p class="txt" lang="en">${q[0]}</p>`}<p lang="en"><b>${q[1]}</b></p>${q[2].map((c,j)=>`<label lang="en"><input type="radio" name="q${i}" value="${j}"> ${c}</label>`).join('')}</section>`).join('')+`<button id="ok">Valider ${name}</button><p class="mut" id="msg"></p>`;
-  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
-    if(!window.speechSynthesis){b.textContent='Audio non disponible sur ce navigateur';return}
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(data[b.dataset.p][0]);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)});
-  document.getElementById('ok').onclick=()=>{
-    const a=data.map((q,i)=>app.querySelector(`[name=q${i}]:checked`));
-    if(a.includes(null)){document.getElementById('msg').textContent='Répondez à toutes les questions avant de valider.';return}
-    window.speechSynthesis&&speechSynthesis.cancel();
-    done(a.filter((x,i)=>+x.value===data[i][3]).length);scrollTo(0,0)};
+  const data=tirage(bank,'vu-'+name).map(q=>{const c=mix(q[2]);return [q[0],q[1],c,c.indexOf(q[2][q[3]])]});
+  let i=0,score=0;
+  const pose=()=>{
+    const q=data[i];
+    app.innerHTML=`<h2>${name} : question ${i+1}/${data.length}</h2><p class="temps" id="temps"></p><section>${audio?'<button id="son">Écouter l’extrait</button>':`<p class="txt" lang="en">${q[0]}</p>`}<p lang="en"><b>${q[1]}</b></p>${q[2].map((c,j)=>`<label lang="en"><input type="radio" name="q" value="${j}"> ${c}</label>`).join('')}</section><button id="ok">Suivant</button><p class="mut" id="msg"></p>`;
+    if(audio){
+      // 3 écoutes au maximum ; temps de réponse = 4 × la durée de l’audio, à partir de la 1re écoute
+      const b=document.getElementById('son');let ecoutes=0,debut;
+      document.getElementById('temps').textContent='Le temps démarre à la première écoute.';
+      const libelle=()=>{b.textContent=ecoutes<3?`Écouter l’extrait (${3-ecoutes} écoute(s) restante(s))`:'Plus d’écoute disponible';b.disabled=ecoutes>=3};
+      const regle=d=>chrono(Math.ceil(Math.max(30,4*d)-(Date.now()-debut)/1000),suite);
+      libelle();
+      b.onclick=()=>{
+        if(!window.speechSynthesis){b.textContent='Audio non disponible sur ce navigateur';b.disabled=true;debut=Date.now();regle(duree(q[0]));return}
+        speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q[0]);u.lang='en-US';u.rate=.9;
+        const premiere=!ecoutes;let depart,secours;
+        ecoutes++;b.disabled=true;b.textContent='Lecture en cours…';
+        if(premiere){debut=Date.now();regle(duree(q[0]))}
+        const libre=()=>{clearTimeout(secours);if(b===document.getElementById('son'))libelle()};
+        u.onstart=()=>depart=Date.now();
+        // la durée réelle remplace l’estimation après la première écoute
+        u.onend=()=>{if(premiere&&depart&&b===document.getElementById('son')&&data[i]===q){debut=depart;regle((Date.now()-depart)/1000)}libre()};
+        u.onerror=libre;
+        secours=setTimeout(libre,(duree(q[0])*2+2)*1000);
+        speechSynthesis.speak(u)};
+    }
+    const suite=()=>{
+      clearInterval(minuteur);window.speechSynthesis&&speechSynthesis.cancel();
+      const x=app.querySelector('[name=q]:checked');
+      if(x&&+x.value===q[3])score++;
+      scrollTo(0,0);
+      ++i<data.length?pose():done(score)};
+    document.getElementById('ok').onclick=()=>{
+      if(!app.querySelector('[name=q]:checked')){document.getElementById('msg').textContent='Choisissez une réponse.';return}
+      suite()};
+    if(!audio)chrono(60,suite);
+  };
+  pose();
 }
 const niv=s=>Math.max(0,Math.ceil(s/2)-1);
-let r,s;
-function writing(){
-  const n=niv(Math.floor((r+s)/2));
-  app.innerHTML=`<h2>Writing</h2><section><p lang="en"><b>${W[n]}</b></p><p class="mut">Au moins ${MIN[n]} mots, en anglais.</p><textarea id="t" lang="en" aria-label="Votre texte"></textarea><p class="mut" id="c">0 mot</p></section><button id="fin">Voir mes résultats</button>`;
-  const t=document.getElementById('t'),words=()=>t.value.trim().split(/\s+/).filter(Boolean).length;
-  t.oninput=()=>document.getElementById('c').textContent=words()+' mot(s)';
-  document.getElementById('fin').onclick=()=>result(t.value,words(),n);
+// Comparaison sans tenir compte des majuscules, de la ponctuation ni des espaces
+const norm=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']+/g,' ').trim();
+const juste=(q,t)=>[q[0].join(' '),...(q[1]||[])].some(x=>norm(x)===norm(t));
+// Mots d’une phrase dans le désordre (jamais dans le bon ordre)
+function melange(p){
+  const m=p.replace(/[.,?!]/g,'').split(' ').map((x,i)=>i||/^(I|Koffi|Abidjan|Ghana)$/.test(x)?x:x.toLowerCase());
+  let c=mix(m);while(c.join(' ')===m.join(' '))c=mix(m);
+  return c.join(' / ')+(p.endsWith('?')?' (?)':'');
 }
-function result(text,w,n){
-  bar(niv(Math.floor((r+s)/2)));
-  app.innerHTML=`<section><h2>Niveau estimé : ${L[niv(Math.floor((r+s)/2))]}</h2><p>Reading : ${L[niv(r)]} (${r}/12)<br>Listening : ${L[niv(s)]} (${s}/12)<br>Writing : ${w} mots sur ${MIN[n]} demandés, à faire corriger</p><p>Repère TOEFL iBT (échelle 1 à 6) : ${TOEFL[niv(Math.floor((r+s)/2))]}</p><p class="mut">Estimation indicative, qui n’est pas une certification officielle.</p><button id="cp">Copier mon texte pour le correcteur</button></section>`;
-  document.getElementById('cp').onclick=e=>navigator.clipboard.writeText(text).then(()=>e.target.textContent='Texte copié',()=>e.target.textContent='Copie impossible sur ce navigateur');
+let r,s,w;
+function writing(){
+  const data=tirage(W,'vu-Writing'),rep=[];
+  let i=0;
+  const pose=()=>{
+    const q=data[i];
+    app.innerHTML=`<h2>Writing : exercice ${i+1}/${data.length}</h2><p class="temps" id="temps"></p><p class="mut">Recopiez les mots dans le bon ordre. La ponctuation et les majuscules ne comptent pas.</p><section>${q[0].length>1?'<p><b>Deux phrases</b></p>':''}${q[0].map(p=>`<p class="txt" lang="en">${melange(p)}</p>`).join('')}<textarea id="t" lang="en" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Votre réponse"></textarea></section><button id="fin">Suivant</button><p class="mut" id="msg"></p>`;
+    const t=document.getElementById('t');t.value='';
+    const suite=()=>{
+      clearInterval(minuteur);rep.push(t.value);scrollTo(0,0);
+      if(++i<data.length)return pose();
+      w=data.filter((q,k)=>juste(q,rep[k])).length;
+      result(data,rep)};
+    document.getElementById('fin').onclick=()=>{
+      if(!norm(t.value)){document.getElementById('msg').textContent='Écrivez votre réponse.';return}
+      suite()};
+    chrono(50,suite);
+  };
+  pose();
+}
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function result(data,rep){
+  const g=niv(Math.floor((r+s+w)/3));
+  bar(g);
+  app.innerHTML=`<section><h2>Niveau estimé : ${L[g]}</h2><p>Reading : ${L[niv(r)]} (${r}/12)<br>Listening : ${L[niv(s)]} (${s}/12)<br>Writing : ${L[niv(w)]} (${w}/12)</p><p>Repère TOEFL iBT (échelle 1 à 6) : ${TOEFL[g]}</p><p class="mut">Estimation indicative, qui n’est pas une certification officielle.</p></section><h2>Correction du writing</h2>`+data.map((q,i)=>`<section><p><b>${juste(q,rep[i])?'✅ Juste':'❌ À revoir'}</b></p><p>Votre réponse : <span lang="en">${esc(rep[i])||'(aucune réponse)'}</span></p>${juste(q,rep[i])?'':`<p>Correction : <span lang="en">${q[0].join(' ')}</span></p>`}</section>`).join('');
   scrollTo(0,0);
 }
 bar(-1);
 app.innerHTML='<button id="go">Commencer le test</button>';
-document.getElementById('go').onclick=()=>ordre(R,x=>{r=x;quiz(S,'Listening',true,y=>{s=y;writing()})});
-</script>
-<script type="module">
-// Ajoute les questions saisies dans l'administration
-import {db} from "./js/firebase.js";
-import {collection,getDocs} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-try{(await getDocs(collection(db,'questionsAnglais'))).forEach(d=>{const q=d.data();
-  {const n=L.indexOf(q.niveau);if(q.epreuve==='listening')S.push([q.texte,e(q.question),q.choix.map(e),q.reponseCorrecte,n]);else if(q.type==='ordre')R.push([e(q.texte),'',[],0,n])}})}
-catch(err){console.warn('Questions en ligne indisponibles',err)}
+document.getElementById('go').onclick=()=>quiz(R,'Reading',false,x=>{r=x;quiz(S,'Listening',true,y=>{s=y;writing()})});
 </script>
 </body>
 </html>
