@@ -18,7 +18,10 @@ section{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .txt{border-left:4px solid var(--hi);padding-left:12px}
 label{display:block;padding:8px 0}
 button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:8px;background:var(--acc);color:var(--card);cursor:pointer}
-textarea{width:100%;min-height:90px;font:inherit;padding:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.reponse{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:56px;border-bottom:3px solid var(--hi);padding:6px 0;margin-top:10px}
+.banque{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.mot{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 12px;font-weight:400;touch-action:manipulation}
+.mot.pris{visibility:hidden}
 .temps{font-weight:700;font-size:1.2rem;margin:8px 0}
 .mut{color:var(--mut);font-size:.9rem}
 </style>
@@ -179,7 +182,7 @@ const juste=(q,t)=>[q[0].join(' '),...(q[1]||[])].some(x=>norm(x)===norm(t));
 function melange(p){
   const m=p.replace(/[.,?!]/g,'').split(' ').map((x,i)=>i||/^(I|Koffi|Abidjan|Ghana)$/.test(x)?x:x.toLowerCase());
   let c=mix(m);while(c.join(' ')===m.join(' '))c=mix(m);
-  return c.join(' / ')+(p.endsWith('?')?' (?)':'');
+  return c;
 }
 let r,s,w;
 function writing(){
@@ -187,15 +190,26 @@ function writing(){
   let i=0;
   const pose=()=>{
     const q=data[i];
-    app.innerHTML=`<h2>Writing : exercice ${i+1}/${data.length}</h2><p class="temps" id="temps"></p><p class="mut">Recopiez les mots dans le bon ordre. La ponctuation et les majuscules ne comptent pas.</p><section>${q[0].length>1?'<p><b>Deux phrases</b></p>':''}${q[0].map(p=>`<p class="txt" lang="en">${melange(p)}</p>`).join('')}<textarea id="t" lang="en" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Votre réponse"></textarea></section><button id="fin">Suivant</button><p class="mut" id="msg"></p>`;
-    const t=document.getElementById('t');t.value='';
+    app.innerHTML=`<h2>Writing : exercice ${i+1}/${data.length}</h2><p class="temps" id="temps"></p><p class="mut">Touchez les mots dans le bon ordre. Touchez un mot placé pour le remettre à sa place.</p><section>${q[0].length>1?'<p><b>Deux phrases</b></p>':''}<div id="zone"></div></section><button id="fin">Suivant</button><p class="mut" id="msg"></p>`;
+    // pour chaque phrase : les mots mélangés et l’ordre dans lequel on les a touchés
+    const phrases=q[0].map(p=>({mots:melange(p),choix:[],fin:p.endsWith('?')?' ?':'.'}));
+    const zone=document.getElementById('zone');
+    const reponse=()=>phrases.map(p=>p.choix.map(k=>p.mots[k]).join(' ')).join(' ').trim();
+    const dessine=()=>{
+      zone.innerHTML=phrases.map((p,n)=>`<div class="reponse" lang="en">${p.choix.map(k=>`<button type="button" class="mot" data-n="${n}" data-k="${k}">${p.mots[k]}</button>`).join('')}<span>${p.fin}</span></div><div class="banque" lang="en">${p.mots.map((m,k)=>`<button type="button" class="mot${p.choix.includes(k)?' pris':''}" data-n="${n}" data-k="${k}" ${p.choix.includes(k)?'disabled':''}>${m}</button>`).join('')}</div>`).join('');
+      zone.querySelectorAll('.mot').forEach(b=>b.onclick=()=>{
+        const p=phrases[b.dataset.n],k=+b.dataset.k;
+        p.choix=p.choix.includes(k)?p.choix.filter(x=>x!==k):[...p.choix,k];
+        dessine()});
+    };
+    dessine();
     const suite=()=>{
-      clearInterval(minuteur);rep.push(t.value);scrollTo(0,0);
+      clearInterval(minuteur);rep.push(reponse());scrollTo(0,0);
       if(++i<data.length)return pose();
       w=data.filter((q,k)=>juste(q,rep[k])).length;
       result(data,rep)};
     document.getElementById('fin').onclick=()=>{
-      if(!norm(t.value)){document.getElementById('msg').textContent='Écrivez votre réponse.';return}
+      if(!reponse()){document.getElementById('msg').textContent='Touchez les mots pour répondre.';return}
       suite()};
     chrono(50,suite);
   };
