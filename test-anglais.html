@@ -23,6 +23,9 @@ button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:8px
 .mot{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 12px;font-weight:400;touch-action:manipulation}
 .mot.pris{visibility:hidden}
 .temps{font-weight:700;font-size:1.2rem;margin:8px 0}
+.skill p{display:flex;justify-content:space-between;margin:12px 0 4px}
+.skill progress{width:100%;height:10px;accent-color:var(--acc)}
+.wa{display:inline-block;padding:10px 0;margin-left:8px;color:var(--acc);font-weight:600}
 .mut{color:var(--mut);font-size:.9rem}
 </style>
 </head>
@@ -219,7 +222,15 @@ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function result(data,rep){
   const g=niv(Math.floor((r+s+w)/3));
   bar(g);
-  app.innerHTML=`<section><h2>Niveau estimé : ${L[g]}</h2><p>Reading : ${L[niv(r)]} (${r}/12)<br>Listening : ${L[niv(s)]} (${s}/12)<br>Writing : ${L[niv(w)]} (${w}/12)</p><p>Repère TOEFL iBT (échelle 1 à 6) : ${TOEFL[g]}</p><p class="mut">Estimation indicative, qui n’est pas une certification officielle.</p></section><h2>Correction du writing</h2>`+data.map((q,i)=>`<section><p><b>${juste(q,rep[i])?'✅ Juste':'❌ À revoir'}</b></p><p>Votre réponse : <span lang="en">${esc(rep[i])||'(aucune réponse)'}</span></p>${juste(q,rep[i])?'':`<p>Correction : <span lang="en">${q[0].join(' ')}</span></p>`}</section>`).join('');
+  const bilan=[['Reading',r],['Listening',s],['Writing',w]].map(([nom,x])=>`<div class="skill"><p><b>${nom}</b><span>${L[niv(x)]} · ${x}/12</span></p><progress max="12" value="${x}" aria-label="${nom} : ${x} sur 12"></progress></div>`).join('');
+  app.innerHTML=`<section><h2>Votre résultat : ${L[g]}</h2><p>Bilan dans les trois compétences</p>${bilan}<p>Repère TOEFL iBT (échelle 1 à 6) : ${TOEFL[g]}</p><p class="mut">Estimation indicative, qui n’est pas une certification officielle.</p></section><section><h2>Partagez le test</h2><p>Invitez vos proches à tester leur niveau.</p><button id="partager">Partager avec mes proches</button> <a class="wa" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><p class="mut" id="info" role="status"></p></section><h2>Correction du writing</h2>`+data.map((q,i)=>`<section><p><b>${juste(q,rep[i])?'✅ Juste':'❌ À revoir'}</b></p><p>Votre réponse : <span lang="en">${esc(rep[i])||'(aucune réponse)'}</span></p>${juste(q,rep[i])?'':`<p>Correction : <span lang="en">${q[0].join(' ')}</span></p>`}</section>`).join('');
+  const lien=location.href.split(/[?#]/)[0],texte=`J’ai obtenu le niveau ${L[g]} au test d’anglais Eduforci.Et toi, quel est ton niveau ?`;
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(texte+' '+lien);
+  document.getElementById('partager').onclick=()=>{
+    const info=document.getElementById('info');
+    const copier=()=>Promise.resolve().then(()=>navigator.clipboard.writeText(texte+' '+lien)).then(()=>info.textContent='Message et lien copiés : collez-les à vos proches.',()=>info.textContent='Copiez ce lien : '+lien);
+    if(navigator.share)navigator.share({title:document.title,text:texte,url:lien}).catch(e=>{if(e.name!=='AbortError')copier()});
+    else copier()};
   scrollTo(0,0);
 }
 bar(-1);
