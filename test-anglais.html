@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eduforci : test de niveau d’anglais</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#55627a;--acc:#1f4fd8;--hi:#ffd23f;--line:#d5ddea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1728;--card:#18233a;--ink:#eef2fa;--mut:#a9b5cc;--acc:#86a8ff;--line:#2d3b59;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:16px 0}
+.scale span{border-bottom:6px solid var(--line);text-align:center;font-weight:700;color:var(--mut)}
+.scale .on{border-color:var(--hi);color:var(--ink)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.txt{border-left:4px solid var(--hi);padding-left:12px}
+label{display:block;padding:8px 0}
+button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:8px;background:var(--acc);color:var(--card);cursor:pointer}
+textarea{width:100%;min-height:180px;font:inherit;padding:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.mut{color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<a href="services.html" style="color:var(--acc)">Retour aux services</a>
+<h1>Quel est votre niveau d’anglais ?</h1>
+<p class="mut">Trois épreuves : reading, listening, writing. Environ 15 minutes.</p>
+<div class="scale" id="scale"></div>
+<div id="app"></div>
+</main>
+<script>
+const L=['A1','A2','B1','B2','C1','C2'];
+const TOEFL=['1 – 1,5','2 – 2,5','3 – 3,5','4 – 4,5','5 – 5,5','6'];
+// Chaque ligne : [texte, question, [choix], index de la bonne réponse], de A1 à C2
+const R=[
+["My name is Awa. I am a student. I go to school by bus.","How does Awa go to school?",["On foot","By bus","By car"],1],
+["The library is closed on Monday. From Tuesday to Friday it opens at 9 a.m.","When can you visit the library?",["Monday at 10","Tuesday at 8","Friday at 10"],2],
+["Koffi had planned to study abroad, but he decided to wait a year so that he could save some money.","Why did Koffi wait?",["To save money","He failed an exam","He disliked travelling"],0],
+["Although remote work saves commuting time, many employees report that it blurs the line between work and private life.","What drawback is mentioned?",["Longer journeys","Lower salaries","Work spilling into personal time"],2],
+["The findings, while promising, should be interpreted with caution, given the small and self-selected sample.","What does the author suggest?",["The results are conclusive","The results may not apply widely","The study should be ignored"],1],
+["Far from settling the debate, the report merely recast old assumptions in the language of innovation.","What is the author’s view of the report?",["It offered little that was new","It ended the debate","It was truly innovative"],0],
+["Tom has a small black dog. It sleeps in the kitchen.", "Where does the dog sleep?", ["In the kitchen", "In the garden", "In the bedroom"], 0],
+["I usually get up at six, but on Sundays I sleep until nine.", "When does the writer get up on Sundays?", ["At nine", "At six", "At seven"], 0],
+["The museum was so crowded that we decided to come back another day.", "Why did they leave?", ["Too many people", "It was closed", "Tickets were sold out"], 0],
+["Sales rose sharply in spring, then levelled off during the summer.", "What happened in summer?", ["Sales stayed stable", "Sales fell quickly", "Sales kept rising"], 0],
+["Few would dispute the policy’s aims; its execution, however, is another matter.", "What does the writer criticise?", ["How the policy was applied", "The goals of the policy", "The people who dispute it"], 0],
+["His apology, such as it was, did little to mend matters.", "How does the writer judge the apology?", ["Inadequate", "Sincere", "Generous"], 0],
+["This is my mother. She is a nurse and she works at a hospital.", "What is the mother’s job?", ["Nurse", "Teacher", "Farmer"], 0],
+["We can’t play football today because it is raining.", "Why can’t they play?", ["Because of the rain", "They have no ball", "It is too late"], 0],
+["She has been teaching here since 2015 and still enjoys every lesson.", "What do we learn?", ["She still teaches here", "She stopped in 2015", "She dislikes teaching"], 0],
+["Unless more volunteers sign up, the festival may have to be cancelled.", "What could save the festival?", ["More volunteers", "Cancelling early", "Fewer visitors"], 0],
+["Hardly had the law been passed when calls for its repeal began.", "When did opposition appear?", ["Almost immediately", "Years later", "Before the vote"], 0],
+["The theory is elegant, which is precisely why its flaws went unnoticed for so long.", "Why were the flaws missed?", ["The theory’s appeal hid them", "Nobody read the theory", "The flaws were recent"], 0],
+["The shop sells bread and milk. It does not sell meat.", "What can you not buy there?", ["Meat", "Bread", "Milk"], 0],
+["Yesterday we visited my uncle and ate rice with fish.", "What did they eat?", ["Rice and fish", "Bread and eggs", "Meat and beans"], 0],
+["You don’t have to wear a uniform on Fridays.", "What is true about Fridays?", ["A uniform is optional", "A uniform is forbidden", "A uniform is required"], 0],
+["Despite having little experience, Ama was offered the job.", "What happened?", ["Ama got an offer", "Ama was rejected", "Ama refused to apply"], 0],
+["The minister stopped short of admitting that mistakes had been made.", "What did the minister do?", ["Did not admit mistakes", "Admitted all mistakes", "Denied being minister"], 0],
+["Such is the pace of change that today’s expertise may be tomorrow’s footnote.", "What is the point?", ["Knowledge dates quickly", "Experts write footnotes", "Change is slowing down"], 0]];
+const S=[
+["Hello. I have two brothers and one sister.","How many brothers?",["One","Two","Three"],1],
+["The train to Abidjan will leave at half past four from platform two.","What time does the train leave?",["4:30","3:30","2:04"],0],
+["I was going to call you, but my phone battery died on the way home.","Why didn’t the speaker call?",["They forgot","They were busy","The phone had no power"],2],
+["If I were you, I’d hand in the application now rather than wait for the deadline.","What is the speaker doing?",["Complaining","Giving advice","Apologising"],1],
+["The meeting wasn’t exactly a success. We spent two hours and came out with more questions than answers.","How does the speaker feel?",["Disappointed","Delighted","Indifferent"],0],
+["Oh, brilliant. Another software update, just when I had finally worked out where everything was.","What does the speaker mean?",["They are pleased","They want help installing it","They are annoyed"],2],
+["My phone is on the table.", "Where is the phone?", ["On the table", "In the bag", "Under the chair"], 0],
+["She is wearing a red dress today.", "What colour is the dress?", ["Red", "Blue", "Green"], 0],
+["Could you open the window, please? It’s really hot in here.", "What does the speaker want?", ["Fresh air", "A hot drink", "A new window"], 0],
+["I’ve given up coffee because I couldn’t sleep at night.", "What did the speaker stop doing?", ["Drinking coffee", "Working at night", "Sleeping late"], 0],
+["I wouldn’t say no to a second helping.", "What does the speaker mean?", ["They would like more food", "They refuse more food", "They need some help"], 0],
+["Well, that’s one way of looking at it, I suppose.", "What is the speaker’s attitude?", ["Unconvinced", "Enthusiastic", "Surprised"], 0],
+["Good morning. Today is Friday.", "What day is it?", ["Friday", "Monday", "Sunday"], 0],
+["The pharmacy is next to the bank.", "Where is the pharmacy?", ["Beside the bank", "Behind the school", "Far from the bank"], 0],
+["We were supposed to meet at noon, but he didn’t show up until two.", "How late was he?", ["Two hours", "Twelve minutes", "He was early"], 0],
+["You’d better take an umbrella, just in case.", "What is the speaker worried about?", ["Rain", "Cold food", "Traffic"], 0],
+["It’s not that I disagree, it’s that the timing couldn’t be worse.", "What is the problem?", ["The moment is wrong", "The idea is wrong", "The speaker is late"], 0],
+["Far be it from me to interfere, but have you really thought this through?", "What is the speaker doing?", ["Politely expressing doubt", "Refusing to comment", "Giving full approval"], 0],
+["I am twelve years old.", "How old is the speaker?", ["Twelve", "Twenty", "Two"], 0],
+["I like mangoes, but I don’t like bananas.", "Which fruit does the speaker like?", ["Mangoes", "Bananas", "Oranges"], 0],
+["Turn left at the market, then go straight on for five minutes.", "What should you do first?", ["Turn left", "Go straight", "Turn right"], 0],
+["The match has been put off until next Saturday.", "What happened to the match?", ["It was postponed", "It was cancelled for good", "It was won"], 0],
+["If only I had listened to her advice.", "How does the speaker feel?", ["Regretful", "Proud", "Relieved"], 0],
+["He’s not exactly known for his punctuality.", "What is implied?", ["He is often late", "He is very punctual", "He is famous"], 0]];
+const W=["Introduce yourself and your family.","Describe your last weekend.","Describe a difficulty you overcame and what you learned.","Do phones help students learn? Give reasons and examples.","To what extent should governments regulate artificial intelligence? Argue your position.","“Progress always comes at a price.” Discuss, considering counter-arguments."];
+const MIN=[30,60,100,150,220,250];
+const app=document.getElementById('app'),scale=document.getElementById('scale');
+function bar(n){scale.innerHTML=L.map((l,i)=>`<span class="${i===n?'on':''}">${l}</span>`).join('')}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 2 questions par niveau, en évitant celles déjà vues sur cet appareil
+function tirage(bank,key){
+  let vu=[];try{vu=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
+  const pick=L.flatMap((l,n)=>{const all=mix([0,1,2,3].map(k=>k*6+n));return [...all.filter(i=>!vu.includes(i)),...all.filter(i=>vu.includes(i))].slice(0,2)});
+  try{localStorage.setItem(key,JSON.stringify(pick))}catch(e){}
+  return mix(pick).map(i=>{const q=bank[i],c=mix(q[2]);return [q[0],q[1],c,c.indexOf(q[2][q[3]])]});
+}
+function quiz(bank,name,audio,done){
+  const data=tirage(bank,'vu-'+name);
+  app.innerHTML=`<h2>${name}</h2>`+data.map((q,i)=>`<section>${audio?`<button data-p="${i}">Écouter l’extrait ${i+1}</button>`:`<p class="txt" lang="en">${q[0]}</p>`}<p lang="en"><b>${q[1]}</b></p>${q[2].map((c,j)=>`<label lang="en"><input type="radio" name="q${i}" value="${j}"> ${c}</label>`).join('')}</section>`).join('')+`<button id="ok">Valider ${name}</button><p class="mut" id="msg"></p>`;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+    if(!window.speechSynthesis){b.textContent='Audio non disponible sur ce navigateur';return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(data[b.dataset.p][0]);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)});
+  document.getElementById('ok').onclick=()=>{
+    const a=data.map((q,i)=>app.querySelector(`[name=q${i}]:checked`));
+    if(a.includes(null)){document.getElementById('msg').textContent='Répondez à toutes les questions avant de valider.';return}
+    window.speechSynthesis&&speechSynthesis.cancel();
+    done(a.filter((x,i)=>+x.value===data[i][3]).length);scrollTo(0,0)};
+}
+const niv=s=>Math.max(0,Math.ceil(s/2)-1);
+let r,s;
+function writing(){
+  const n=niv(Math.floor((r+s)/2));
+  app.innerHTML=`<h2>Writing</h2><section><p lang="en"><b>${W[n]}</b></p><p class="mut">Au moins ${MIN[n]} mots, en anglais.</p><textarea id="t" lang="en" aria-label="Votre texte"></textarea><p class="mut" id="c">0 mot</p></section><button id="fin">Voir mes résultats</button>`;
+  const t=document.getElementById('t'),words=()=>t.value.trim().split(/\s+/).filter(Boolean).length;
+  t.oninput=()=>document.getElementById('c').textContent=words()+' mot(s)';
+  document.getElementById('fin').onclick=()=>result(t.value,words(),n);
+}
+function result(text,w,n){
+  bar(niv(Math.floor((r+s)/2)));
+  app.innerHTML=`<section><h2>Niveau estimé : ${L[niv(Math.floor((r+s)/2))]}</h2><p>Reading : ${L[niv(r)]} (${r}/12)<br>Listening : ${L[niv(s)]} (${s}/12)<br>Writing : ${w} mots sur ${MIN[n]} demandés, à faire corriger</p><p>Repère TOEFL iBT (échelle 1 à 6) : ${TOEFL[niv(Math.floor((r+s)/2))]}</p><p class="mut">Estimation indicative, qui n’est pas une certification officielle.</p><button id="cp">Copier mon texte pour le correcteur</button></section>`;
+  document.getElementById('cp').onclick=e=>navigator.clipboard.writeText(text).then(()=>e.target.textContent='Texte copié',()=>e.target.textContent='Copie impossible sur ce navigateur');
+  scrollTo(0,0);
+}
+bar(-1);
+app.innerHTML='<button id="go">Commencer le test</button>';
+document.getElementById('go').onclick=()=>quiz(R,'Reading',false,x=>{r=x;quiz(S,'Listening',true,y=>{s=y;writing()})});
+</script>
+</body>
+</html>
