@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0028XDKBS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T0028XDKBS');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eduforci : test de niveau d’anglais</title>
@@ -23,6 +31,7 @@ button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:8px
 .mot{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 12px;font-weight:400;touch-action:manipulation}
 .mot.pris{visibility:hidden}
 .temps{font-weight:700;font-size:1.2rem;margin:8px 0}
+.choix{display:inline-block;margin-right:12px}
 .skill p{display:flex;justify-content:space-between;margin:12px 0 4px}
 .skill progress{width:100%;height:10px;accent-color:var(--acc)}
 .wa{display:inline-block;padding:10px 0;margin-left:8px;color:var(--acc);font-weight:600}
@@ -136,13 +145,23 @@ function chrono(secondes,fin){
   clearInterval(minuteur);minuteur=setInterval(tic,250);tic();
 }
 // Durée estimée de l’extrait en secondes
-const duree=t=>t.split(/\s+/).length/2.3+.5;
+const duree=t=>t.split(/\s+/).length/1.9+.5;
+// Voix choisie par le candidat. Les navigateurs n’indiquent pas le genre : on se fie au nom de la voix,
+// et à défaut on rend la voix par défaut plus grave.
+let voix='f';
+const HOMME=/\bmale\b|david|daniel|mark\b|guy\b|george|james|alex\b|aaron|arthur|ryan/i,FEMME=/female|zira|samantha|susan|hazel|karen|moira|tessa|jenny|aria\b/i;
+function regleVoix(u){
+  const en=speechSynthesis.getVoices?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+  const v=en.find(v=>(voix==='m'?HOMME:FEMME).test(v.name));
+  if(v){u.voice=v;u.lang=v.lang}
+  u.pitch=voix==='m'&&!v?.6:1;
+}
 function quiz(bank,name,audio,done){
   const data=tirage(bank,'vu-'+name).map(q=>{const c=mix(q[2]);return [q[0],q[1],c,c.indexOf(q[2][q[3]])]});
   let i=0,score=0;
   const pose=()=>{
     const q=data[i];
-    app.innerHTML=`<h2>${name} : question ${i+1}/${data.length}</h2><p class="temps" id="temps"></p><section>${audio?'<button id="son">Écouter l’extrait</button>':`<p class="txt" lang="en">${q[0]}</p>`}<p lang="en"><b>${q[1]}</b></p>${q[2].map((c,j)=>`<label lang="en"><input type="radio" name="q" value="${j}"> ${c}</label>`).join('')}</section><button id="ok">Suivant</button><p class="mut" id="msg"></p>`;
+    app.innerHTML=`<h2>${name} : question ${i+1}/${data.length}</h2><p class="temps" id="temps"></p><section>${audio?`<p>Voix : <label class="choix"><input type="radio" name="voix" value="f" ${voix==='f'?'checked':''}> féminine</label> <label class="choix"><input type="radio" name="voix" value="m" ${voix==='m'?'checked':''}> masculine</label></p><button id="son">Écouter l’extrait</button>`:`<p class="txt" lang="en">${q[0]}</p>`}<p lang="en"><b>${q[1]}</b></p>${q[2].map((c,j)=>`<label lang="en"><input type="radio" name="q" value="${j}"> ${c}</label>`).join('')}</section><button id="ok">Suivant</button><p class="mut" id="msg"></p>`;
     if(audio){
       // 3 écoutes au maximum ; temps de réponse = 4 × la durée de l’audio, à partir de la 1re écoute
       const b=document.getElementById('son');let ecoutes=0,debut;
@@ -150,9 +169,11 @@ function quiz(bank,name,audio,done){
       const libelle=()=>{b.textContent=ecoutes<3?`Écouter l’extrait (${3-ecoutes} écoute(s) restante(s))`:'Plus d’écoute disponible';b.disabled=ecoutes>=3};
       const regle=d=>chrono(Math.ceil(Math.max(30,4*d)-(Date.now()-debut)/1000),suite);
       libelle();
+      app.querySelectorAll('[name=voix]').forEach(x=>x.onchange=()=>voix=x.value);
+      if(window.speechSynthesis&&speechSynthesis.getVoices)speechSynthesis.getVoices();
       b.onclick=()=>{
         if(!window.speechSynthesis){b.textContent='Audio non disponible sur ce navigateur';b.disabled=true;debut=Date.now();regle(duree(q[0]));return}
-        speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q[0]);u.lang='en-US';u.rate=.9;
+        speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q[0]);u.lang='en-US';u.rate=.75;regleVoix(u);
         const premiere=!ecoutes;let depart,secours;
         ecoutes++;b.disabled=true;b.textContent='Lecture en cours…';
         if(premiere){debut=Date.now();regle(duree(q[0]))}
@@ -218,15 +239,20 @@ function writing(){
   };
   pose();
 }
+// Suivi Google Analytics : sans effet si la balise Google (gtag.js) n’est pas chargée sur la page
+const suivre=(nom,infos)=>{if(typeof window.gtag==='function')window.gtag('event',nom,infos)};
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function result(data,rep){
   const g=niv(Math.floor((r+s+w)/3));
   bar(g);
+  suivre('test_termine',{niveau:L[g]});
   const bilan=[['Reading',r],['Listening',s],['Writing',w]].map(([nom,x])=>`<div class="skill"><p><b>${nom}</b><span>${L[niv(x)]} · ${x}/12</span></p><progress max="12" value="${x}" aria-label="${nom} : ${x} sur 12"></progress></div>`).join('');
   app.innerHTML=`<section><h2>Votre résultat : ${L[g]}</h2><p>Bilan dans les trois compétences</p>${bilan}<p>Repère TOEFL iBT (échelle 1 à 6) : ${TOEFL[g]}</p><p class="mut">Estimation indicative, qui n’est pas une certification officielle.</p></section><section><h2>Partagez le test</h2><p>Invitez vos proches à tester leur niveau.</p><button id="partager">Partager avec mes proches</button> <a class="wa" id="wa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><p class="mut" id="info" role="status"></p></section><h2>Correction du writing</h2>`+data.map((q,i)=>`<section><p><b>${juste(q,rep[i])?'✅ Juste':'❌ À revoir'}</b></p><p>Votre réponse : <span lang="en">${esc(rep[i])||'(aucune réponse)'}</span></p>${juste(q,rep[i])?'':`<p>Correction : <span lang="en">${q[0].join(' ')}</span></p>`}</section>`).join('');
-  const lien=location.href.split(/[?#]/)[0],texte=`J’ai obtenu le niveau ${L[g]} au test d’anglais Eduforci.Et toi, quel est ton niveau ?`;
+  const lien=location.href.split(/[?#]/)[0],texte=`J’ai obtenu le niveau ${L[g]} au test d’anglais Eduforci. Et toi, quel est ton niveau ?`;
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(texte+' '+lien);
+  document.getElementById('wa').onclick=()=>suivre('partage_test',{methode:'whatsapp'});
   document.getElementById('partager').onclick=()=>{
+    suivre('partage_test',{methode:'bouton'});
     const info=document.getElementById('info');
     const copier=()=>Promise.resolve().then(()=>navigator.clipboard.writeText(texte+' '+lien)).then(()=>info.textContent='Message et lien copiés : collez-les à vos proches.',()=>info.textContent='Copiez ce lien : '+lien);
     if(navigator.share)navigator.share({title:document.title,text:texte,url:lien}).catch(e=>{if(e.name!=='AbortError')copier()});
