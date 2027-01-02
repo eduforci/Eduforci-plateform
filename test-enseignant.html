@@ -5,6 +5,8 @@
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 
 <script src="js/notify.js?v=4"></script>
+<script src="js/i18n.js?v=12"></script>
+<script src="js/i18n-enseignant.js?v=2"></script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -409,7 +411,7 @@ onAuthStateChanged(auth, async (user) => {
 
     if (test && test.terminé) {
         const tentativeActuelle = test.tentativeNumero || 1;
-        if (tentativeActuelle >= TENTATIVES_AUTORISEES) {
+if (tentativeActuelle >= TENTATIVES_AUTORISEES) {
             afficherEtat("✔️", "Test déjà réalisé", `Vous avez déjà passé le test de recrutement le ${new Date(test.fin).toLocaleDateString("fr-FR")} (tentative ${tentativeActuelle}/${TENTATIVES_AUTORISEES}). Le résultat vous sera communiqué par l'équipe EDUFORCI.`);
             return;
         }
@@ -798,8 +800,7 @@ function demarrerEcranTest() {
                 <span><span class="legende-puce" style="background:white;border:2px dashed #999;"></span>Rédaction</span>
             </div>
         </div>
-
-        <div class="zone-question" id="zoneQuestion"></div>
+  <div class="zone-question" id="zoneQuestion"></div>
         <div class="nav-test">
             <button class="btn-precedent" id="btnPrecedent">◀ Précédent</button>
             <button class="btn-suivant" id="btnSuivant">Suivant ▶</button>
@@ -892,7 +893,7 @@ function afficherQuestion() {
 
         zone.innerHTML = `
             ${etiquetteMatiere}
-            <h2>📝 ${q.question}</h2>
+            <h2 translate="no" lang="fr" dir="ltr">📝 ${q.question}</h2>
             <p class="consigne-ouverte">Question ouverte — répondez avec vos propres mots (${q.bareme || 5} points). Cette réponse sera corrigée manuellement par l'équipe EDUFORCI.</p>
             <textarea class="reponse-ouverte" id="zoneReponseOuverte" placeholder="Écrivez votre réponse ici...">${texteActuel}</textarea>
         `;
@@ -914,9 +915,9 @@ function afficherQuestion() {
 
         zone.innerHTML = `
             ${etiquetteMatiere}
-            <h2>${q.question}</h2>
+            <h2 translate="no" lang="fr" dir="ltr">${q.question}</h2>
             ${q.choix.map((c, i) => `
-                <label class="choix ${reponseActuelle === i ? "selectionne" : ""}" data-index="${i}">
+                <label translate="no" lang="fr" dir="ltr" class="choix ${reponseActuelle === i ? "selectionne" : ""}" data-index="${i}">
                     <input type="radio" name="reponse" value="${i}" ${reponseActuelle === i ? "checked" : ""}>
                     ${c}
                 </label>
@@ -1222,4 +1223,3 @@ async function envoyerFinalisation(silencieux = false) {
 
 </body>
 </html>
-
