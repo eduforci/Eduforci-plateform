@@ -23,17 +23,34 @@ import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/fir
 let dernier = "";
 window.enregistrerFiche = async (message) => {
   if (message === dernier) return;
-  const info = document.getElementById("copieMsg");
+    const info = document.getElementById("copieMsg");
+  const recap = document.getElementById("recap");
+  const secours = () => {
+    recap.classList.add("secours");
+    info.textContent = "Envoyez votre fiche par WhatsApp avec le bouton vert.";
+  };
+  recap.classList.remove("secours");
+  info.textContent = "Envoi en cours…";
+  const attente = setTimeout(secours, 15000);
   try {
     await addDoc(collection(db, "evaluations"), { message, date: serverTimestamp() });
     dernier = message;
+    recap.classList.remove("secours");
     info.textContent = "✅ Fiche bien reçue par EDUFORCI.";
   } catch (e) {
     console.error(e);
-    info.textContent = "Envoyez votre fiche par WhatsApp avec le bouton vert.";
+    secours();
+  } finally {
+    clearTimeout(attente);
   }
-};
 </script>
+<style>
+#recap:not(.secours) .hint:not(#copieMsg),
+#recap:not(.secours) #waLink,
+#recap:not(.secours) [data-act="copier"],
+#recap:not(.secours) label.f{display:none}
+#recap:not(.secours) .row2{grid-template-columns:1fr}
+</style>
 <body>
 
 <style>
