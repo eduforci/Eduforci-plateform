@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Évaluations des parents | EDUFORCI</title>
+<style>
+:root{color-scheme:light dark;--fond:#f2f4fa;--carte:#fff;--texte:#14246b;--ligne:#d9deee}
+@media (prefers-color-scheme:dark){:root{--fond:#0d1330;--carte:#17204a;--texte:#eef1ff;--ligne:#33407a}}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 system-ui,sans-serif}
+header{background:#14246b;color:#fff;border-bottom:5px solid #f5b301;padding:16px}
+header a{color:#f5b301}
+h1{font-size:20px;margin:8px 0 0}
+main{max-width:640px;margin:auto;padding:12px}
+details{background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:12px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <a href="dashboard-admin.html">Retour à l'espace admin</a>
+  <h1>Évaluations des parents</h1>
+</header>
+<main>
+  <p id="etat">Chargement…</p>
+  <div id="liste"></div>
+</main>
+
+<script type="module">
+import { auth, db } from "./js/firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+const etat = document.getElementById("etat");
+const liste = document.getElementById("liste");
+
+onAuthStateChanged(auth, async (user) => {
+  liste.textContent = "";
+  if (!user) { location.href = "connexion-admin.html"; return; }
+  try {
+    const admin = await getDoc(doc(db, "admins", user.uid));
+    if (!admin.exists()) { etat.textContent = "Accès réservé à l'administrateur."; return; }
+
+    const res = await getDocs(query(collection(db, "evaluations"), orderBy("date", "desc"), limit(100)));
+    etat.textContent = res.empty ? "Aucune fiche reçue pour le moment." : res.size + " fiche(s) affichée(s), les plus récentes en premier.";
+
+    res.forEach((d) => {
+      const f = d.data();
+      const message = String(f.message || "");
+      const parent = (message.match(/^Nom : (.*)$/m) || [])[1] || "Parent";
+      const bloc = document.createElement("details");
+      const titre = document.createElement("summary");
+      const texte = document.createElement("pre");
+      titre.textContent = parent + (f.date ? ", le " + f.date.toDate().toLocaleString("fr-FR") : "");
+      texte.textContent = message;
+      bloc.append(titre, texte);
+      liste.append(bloc);
+    });
+  } catch (e) {
+    console.error(e);
+    etat.textContent = "Lecture impossible. Vérifiez les règles Firestore et votre connexion.";
+  }
+});
+</script>
+</body>
+</html>
