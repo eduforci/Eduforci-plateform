@@ -5,6 +5,8 @@
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 
 <script src="js/notify.js?v=4"></script>
+<script src="js/i18n.js?v=11"></script>
+<script src="js/i18n-enseignant.js?v=1"></script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,6 +53,9 @@ p.sub{color:#666;margin-bottom:20px;}
 .sidebar-overlay.ouvert{display:block;}
 .main{margin-left:0!important;padding:20px!important;padding-top:85px!important;max-width:100%!important;}
 }
+/* Téléphone : les champs ne dépassent plus de l'écran */
+input{min-width:0;}
+.main,.main-content,.content,.container,.card{min-width:0;max-width:100%;box-sizing:border-box;}
 </style>
 
 </head>
