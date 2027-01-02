@@ -236,7 +236,7 @@ function nid(){return uid++}
 function newEnf(){return {id:nid(),nom:'',classe:'',ecole:''}}
 function newRep(){return {id:nid(),nom:'',tel:'',domaine:'',matieres:'',enfants:[],notes:{},glob:'',oui:{},comm:''}}
 function anneeDef(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1;return m>=9?y+'-'+(y+1):(y-1)+'-'+y}
-function trimDef(){var m=new Date().getMonth()+1;return m>=9&&m<=12?'Trimestre 1':(m>=1&&m<=3?'Trimestre 2':'Trimestre 3')}
+function trimDef(){var m=new Date().getMonth()+1;return (m>=9||m===1)?'Trimestre 1':(m<=4?'Trimestre 2':'Trimestre 3')}
 function defaults(){return {annee:anneeDef(),trimestre:trimDef(),parent:{nom:'',lien:'',tel:'',ville:'',quartier:''},enfants:[newEnf()],reps:[newRep()],signature:'',certifie:false}}
 function dateFr(){return new Date().toLocaleDateString('fr-FR')}
 
