@@ -22,14 +22,17 @@ import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/fir
 
 let dernier = "";
 window.enregistrerFiche = async (message) => {
-  if (message === dernier) return;
-    const info = document.getElementById("copieMsg");
+  const info = document.getElementById("copieMsg");
   const recap = document.getElementById("recap");
   const secours = () => {
     recap.classList.add("secours");
     info.textContent = "Envoyez votre fiche par WhatsApp avec le bouton vert.";
   };
   recap.classList.remove("secours");
+  if (message === dernier) {
+    info.textContent = "✅ Fiche bien reçue par EDUFORCI.";
+    return;
+  }
   info.textContent = "Envoi en cours…";
   const attente = setTimeout(secours, 15000);
   try {
@@ -43,6 +46,7 @@ window.enregistrerFiche = async (message) => {
   } finally {
     clearTimeout(attente);
   }
+};
 </script>
 <style>
 #recap:not(.secours) .hint:not(#copieMsg),
