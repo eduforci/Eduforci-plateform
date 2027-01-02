@@ -4,6 +4,8 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <script src="js/notify.js?v=4"></script>
+<script src="js/i18n.js?v=12"></script>
+<script src="js/i18n-enseignant.js?v=2"></script>
 <script src="js/cachet.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,10 +18,10 @@ body{background:linear-gradient(rgba(5,32,78,.78),rgba(5,32,78,.78)),url("hero.j
 .sidebar img{height:65px;display:block;margin:auto;margin-bottom:25px;}
 .sidebar a{display:block;color:#fff;text-decoration:none;padding:14px;margin-bottom:8px;border-radius:10px;transition:.3s;}
 .sidebar a:hover,.sidebar a.actif{background:#0B63F6;}
-.main{margin-left:260px;padding:35px;width:100%;}
+.main{margin-left:260px;padding:35px;width:100%;min-width:0;box-sizing:border-box;}
 .welcome{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.08);margin-bottom:30px;}
 .welcome h1{color:#153A73;font-size:24px;}
-#liste{display:grid;gap:30px;}
+#liste{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;}
 
 /* Certificat (A4 portrait, 730px, réduit automatiquement sur mobile) */
 .cert-fit{width:100%;overflow:hidden;}
@@ -153,7 +155,7 @@ onAuthStateChanged(auth, async (user) => {
 
     liste.innerHTML = certs.map((c, i) => `
       <div class="cert-wrap">
-        <div class="cert-fit"><div class="cert">
+        <div class="cert-fit" translate="no" lang="fr" dir="ltr"><div class="cert">
           <div class="c-top">
             <div class="c-logo"><img src="logo.png" alt="EDUFORCI"><small>L'art d'accompagner la réussite scolaire</small></div>
             <div class="c-titre"><h2>CERTIFICAT DE<br>RECONNAISSANCE / MÉRITE</h2><div class="decerne">DÉCERNÉ À</div><p class="slogan">Ensemble, bâtissons la réussite de nos élèves</p></div>
