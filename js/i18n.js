@@ -546,7 +546,13 @@
     var i, m;
     for (i = 0; i < MOTIFS.length; i++) {
       m = cle.match(MOTIFS[i].re);
-      if (m) return MOTIFS[i].t.map(function (t) { return t.replace("$1", m[1]); });
+      if (m) return MOTIFS[i].t.map(function (t, k) {
+        return t.replace(/\$(\d)/g, function (_, g) {
+          var v = m[g] || "";
+          if (!MOTIFS[i].liste) return v;
+          return v.split(", ").map(function (x) { return Object.prototype.hasOwnProperty.call(DICO, x) ? DICO[x][k] : x; }).join(", ");
+        });
+      });
     }
     var pre = cle.match(/^(📚|📍|🎓) (.+)$/);
     if (pre) {
@@ -723,14 +729,14 @@
   function scanner(racine) {
     if (!racine || racine.nodeType === 8) return;
     if (racine.nodeType === 3) {
-      if (!ignorer(racine.parentNode) && !(racine.parentNode && racine.parentNode.closest && racine.parentNode.closest("#eduforci-lang")) && entree(norm(racine.nodeValue)) && !connu(racine, null)) {
+      if (!ignorer(racine.parentNode) && !(racine.parentNode && racine.parentNode.closest && racine.parentNode.closest("#eduforci-lang,[translate='no']")) && entree(norm(racine.nodeValue)) && !connu(racine, null)) {
         var pn = racine.parentNode;
         if (pn && pn.nodeName === "OPTION" && !pn.hasAttribute("value")) pn.setAttribute("value", racine.nodeValue.trim());
         var r = { node: racine, attr: null, raw: racine.nodeValue }; records.push(r); ecrire(r);
       }
       return;
     }
-    if (racine.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(racine.nodeName) || racine.id === "eduforci-lang") return;
+    if (racine.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(racine.nodeName) || racine.id === "eduforci-lang" || (racine.closest && racine.closest("[translate='no']"))) return;
     ATTRS.forEach(function (a) {
       if (racine.hasAttribute(a) && entree(norm(racine.getAttribute(a))) && !connu(racine, a)) {
         var r = { node: racine, attr: a, raw: racine.getAttribute(a) }; records.push(r); ecrire(r);
@@ -856,7 +862,7 @@
     surveiller();
     definir(langueInitiale(), false);
   }
-  window.EDUFORCI_I18N = { definir: function (l) { definir(l, true); }, dico: DICO };
+  window.EDUFORCI_I18N = { definir: function (l) { definir(l, true); }, dico: DICO, motifs: MOTIFS };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
   else demarrer();
 })();
