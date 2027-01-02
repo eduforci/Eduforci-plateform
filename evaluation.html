@@ -16,6 +16,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito Sans',sy
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+let dernier = "";
+window.enregistrerFiche = async (message) => {
+  if (message === dernier) return;
+  const info = document.getElementById("copieMsg");
+  try {
+    await addDoc(collection(db, "evaluations"), { message, date: serverTimestamp() });
+    dernier = message;
+    info.textContent = "✅ Fiche bien reçue par EDUFORCI.";
+  } catch (e) {
+    console.error(e);
+    info.textContent = "Envoyez votre fiche par WhatsApp avec le bouton vert.";
+  }
+};
+</script>
 <body>
 
 <style>
@@ -410,7 +428,7 @@ function valider(){
   $('#waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
   $('#copieMsg').textContent='';
   $('#recap').hidden=false;
-  $('#recap').scrollIntoView({behavior:'smooth',block:'start'});
+  window.enregistrerFiche?.(m);$('#recap').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function copier(){
   var ta=$('#msg'),ok=false;
