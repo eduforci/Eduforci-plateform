@@ -148,7 +148,8 @@
   I.motifs.push(
     { re: /^Erreur lors du chargement : (.+)$/, t: ["Loading error: $1","Fehler beim Laden: $1","Error al cargar: $1","خطأ أثناء التحميل: $1","加载出错：$1"] },
     { re: /^Erreur lors de l'envoi de la photo : (.+)$/, t: ["Photo upload error: $1","Fehler beim Senden des Fotos: $1","Error al enviar la foto: $1","خطأ أثناء إرسال الصورة: $1","照片上传出错：$1"] },
-  { re: /^(\d+) avis reçu\(s\)$/, t: ["$1 review(s) received","$1 Bewertung(en) erhalten","$1 opinión(es) recibida(s)","التقييمات المستلمة: $1","收到 $1 条评价"] },
+  { re: /^Erreur lors de l'envoi de la photo : (.+)$/, t: ["Photo upload error: $1","Fehler beim Senden des Fotos: $1","Error al enviar la foto: $1","خطأ أثناء إرسال الصورة: $1","照片上传出错：$1"] },
+    { re: /^(\d+) avis reçu\(s\)$/, t: ["$1 review(s) received","$1 Bewertung(en) erhalten","$1 opinión(es) recibida(s)","التقييمات المستلمة: $1","收到 $1 条评价"] },
     { re: /^(?:🏫|👨‍👩‍👧) Demande de (.+)$/, t: ["📨 Request from $1","📨 Anfrage von $1","📨 Solicitud de $1","📨 طلب من $1","📨 请求来自：$1"] },
     { re: /^⏰ Vous avez jusqu'au (.+?) à 23h59\.$/, t: ["⏰ You have until $1 at 23:59.","⏰ Frist: $1 um 23:59 Uhr.","⏰ Tiene hasta el $1 a las 23:59.","⏰ المهلة: $1 الساعة 23:59.","⏰ 截止时间：$1 23:59。"] }
   );
@@ -249,4 +250,227 @@
     "Votre candidature n'a pas été retenue. Le test de recrutement n'est pas accessible.": ["Your application was not selected. The recruitment test is not available.", "Ihre Bewerbung wurde nicht berücksichtigt. Der Test ist nicht zugänglich.", "Su candidatura no ha sido seleccionada. La prueba no está disponible.", "لم يُقبل ترشّحكم. اختبار التوظيف غير متاح.", "您的申请未被录用，无法参加招聘测试。"],
     "Test déjà réalisé": ["Test already taken", "Test bereits absolviert", "Prueba ya realizada", "سبق إجراء الاختبار", "已参加过测试"],
     "Votre autorisation de test a expiré.": ["Your test authorisation has expired.", "Ihre Testfreigabe ist abgelaufen.", "Su autorización para la prueba ha caducado.", "انتهت صلاحية الإذن بالاختبار.", "您的测试授权已过期。"],
-    "Veuillez attendre une nouvelle décision de l'administration.": ["Please wait for a new decision from the administration.", "Bitte warten Sie auf eine neue Entscheidung der Verwaltung.", "Espere una nueva decisión de la administración.", "يرجى انت
+   "Veuillez attendre une nouvelle décision de l'administration.": ["Please wait for a new decision from the administration.", "Bitte warten Sie auf eine neue Entscheidung der Verwaltung.", "Espere una nueva decisión de la administración.", "يرجى انتظار قرار جديد من الإدارة.", "请等待管理部门的新决定。"],
+    "Mon test de recrutement": ["My recruitment test", "Mein Einstellungstest", "Mi prueba de selección", "اختبار توظيفي", "我的招聘测试"],
+    "En attente de l'autorisation de l'administrateur.": ["Waiting for the administrator's authorisation.", "Warten auf die Freigabe durch die Verwaltung.", "A la espera de la autorización del administrador.", "في انتظار إذن المسؤول.", "等待管理员授权。"],
+    "Votre dossier est en cours de vérification.": ["Your application is being checked.", "Ihre Bewerbung wird geprüft.", "Su expediente se está verificando.", "ملفكم قيد التحقق.", "您的申请正在核验中。"],
+    "Vous serez notifié(e) dès que votre test sera disponible.": ["You will be notified as soon as your test is available.", "Sie werden benachrichtigt, sobald Ihr Test verfügbar ist.", "Se le avisará en cuanto su prueba esté disponible.", "سنشعركم فور إتاحة الاختبار.", "测试开放后会立即通知您。"],
+    "▶️ Commencer le test": ["▶️ Start the test", "▶️ Test beginnen", "▶️ Comenzar la prueba", "▶️ بدء الاختبار", "▶️ 开始测试"],
+    "Reprise de votre test": ["Resume your test", "Test fortsetzen", "Reanudación de su prueba", "استئناف اختباركم", "继续测试"],
+    "Votre test était en cours. Cliquez ci-dessous pour continuer là où vous en étiez, en plein écran.": ["Your test was in progress. Tap below to continue where you left off, in full screen.", "Ihr Test lief bereits. Tippen Sie unten, um im Vollbild fortzufahren.", "Su prueba estaba en curso. Pulse abajo para continuar en pantalla completa.", "كان اختباركم جاريًا. اضغطوا أدناه للمتابعة من حيث توقفتم بملء الشاشة.", "测试尚未完成。点击下方按钮以全屏继续。"],
+    "▶ Reprendre le test": ["▶ Resume the test", "▶ Test fortsetzen", "▶ Reanudar la prueba", "استئناف الاختبار ◀", "▶ 继续测试"],
+    "FÉLICITATIONS !": ["CONGRATULATIONS!", "HERZLICHEN GLÜCKWUNSCH!", "¡ENHORABUENA!", "تهانينا!", "恭喜！"],
+    "Après étude attentive de votre dossier, l'équipe EDUFORCI a le plaisir de vous informer que vous êtes autorisé(e) à passer le test de recrutement.": ["After carefully reviewing your application, the EDUFORCI team is pleased to inform you that you may take the recruitment test.", "Nach sorgfältiger Prüfung freut sich das EDUFORCI-Team, Ihnen mitzuteilen, dass Sie zum Einstellungstest zugelassen sind.", "Tras estudiar su expediente, el equipo de EDUFORCI se complace en informarle de que puede realizar la prueba de selección.", "بعد دراسة متأنية لملفكم، يسرّ فريق EDUFORCI إبلاغكم بأنه مسموح لكم بإجراء اختبار التوظيف.", "经认真审核，EDUFORCI 团队很高兴通知您：您可以参加招聘测试。"],
+    "Cette autorisation signifie que votre candidature a satisfait aux premières exigences de notre processus de sélection. Nous vous invitons à donner le meilleur de vous-même.": ["This means your application has met the first requirements of our selection process. We invite you to do your very best.", "Ihre Bewerbung erfüllt damit die ersten Anforderungen unseres Auswahlverfahrens. Geben Sie Ihr Bestes.", "Esto significa que su candidatura cumple los primeros requisitos de la selección. Le invitamos a dar lo mejor de sí.", "يعني هذا الإذن أن ترشّحكم استوفى الشروط الأولى للانتقاء. ندعوكم إلى بذل أفضل ما لديكم.", "这表示您的申请已达到选拔的初步要求，请全力以赴。"],
+    "Matière": ["Subject", "Fach", "Materia", "المادة", "科目"],
+    "Niveau": ["Level", "Niveau", "Nivel", "المستوى", "年级"],
+    "Questions": ["Questions", "Fragen", "Preguntas", "الأسئلة", "题数"],
+    "Durée": ["Duration", "Dauer", "Duración", "المدة", "时长"],
+    "Tentative": ["Attempt", "Versuch", "Intento", "المحاولة", "次数"],
+    "Validité": ["Valid for", "Gültigkeit", "Validez", "الصلاحية", "有效期"],
+    "📅 Date limite :": ["📅 Deadline:", "📅 Frist:", "📅 Fecha límite:", "📅 آخر أجل:", "📅 截止日期："],
+    "📖 Composition du test": ["📖 What the test contains", "📖 Aufbau des Tests", "📖 Composición de la prueba", "📖 مكوّنات الاختبار", "📖 测试组成"],
+    "🤝 Engagement du candidat": ["🤝 Candidate's pledge", "🤝 Verpflichtung der Bewerbenden", "🤝 Compromiso del candidato", "🤝 التزام المترشّح", "🤝 考生承诺"],
+    "Avant de commencer, veuillez confirmer les engagements suivants :": ["Before starting, please confirm the following:", "Bitte bestätigen Sie vor Beginn Folgendes:", "Antes de empezar, confirme los siguientes compromisos:", "قبل البدء، يرجى تأكيد الالتزامات التالية:", "开始前请确认以下承诺："],
+    "Je suis le seul auteur de mes réponses.": ["I am the sole author of my answers.", "Ich bin alleinige Verfasserin bzw. alleiniger Verfasser meiner Antworten.", "Soy el único autor de mis respuestas.", "أنا صاحب إجاباتي وحدي.", "所有答案均由我本人独立完成。"],
+    "Je réaliserai cette évaluation avec honnêteté et intégrité.": ["I will take this assessment with honesty and integrity.", "Ich werde diese Prüfung ehrlich und redlich ablegen.", "Realizaré esta evaluación con honestidad e integridad.", "سأجري هذا التقييم بصدق ونزاهة.", "我将诚实、正直地完成本次评估。"],
+    "Je m'engage à respecter les règles du processus de recrutement EDUFORCI.": ["I undertake to follow the rules of the EDUFORCI recruitment process.", "Ich verpflichte mich, die Regeln des EDUFORCI-Auswahlverfahrens einzuhalten.", "Me comprometo a respetar las normas del proceso de selección de EDUFORCI.", "ألتزم باحترام قواعد التوظيف في EDUFORCI.", "我承诺遵守 EDUFORCI 招聘流程的规定。"],
+    "J'accepte que ma session de test fasse l'objet de contrôles destinés à garantir l'équité et l'intégrité de l'évaluation.": ["I agree that my test session may be monitored to ensure fairness and integrity.", "Ich bin einverstanden, dass meine Testsitzung kontrolliert wird, um Fairness und Integrität zu sichern.", "Acepto que mi sesión se someta a controles para garantizar la equidad e integridad.", "أوافق على خضوع جلسة الاختبار للمراقبة لضمان الإنصاف والنزاهة.", "我同意测试过程接受监控，以确保公平和诚信。"],
+    "Je comprends que toute anomalie ou tentative de fraude constatée pendant ou après le test peut entraîner l'annulation immédiate de ma candidature.": ["I understand that any irregularity or cheating attempt found during or after the test may cancel my application immediately.", "Mir ist bewusst, dass jede Unregelmäßigkeit oder Täuschung während oder nach dem Test zum sofortigen Ausschluss führen kann.", "Entiendo que cualquier anomalía o intento de fraude detectado puede anular de inmediato mi candidatura.", "أدرك أن أي خلل أو محاولة غش أثناء الاختبار أو بعده قد يُلغي ترشّحي فورًا.", "我理解，测试中或测试后发现任何异常或作弊行为，申请可能立即取消。"],
+    "⚠️ Règles pendant le test": ["⚠️ Rules during the test", "⚠️ Regeln während des Tests", "⚠️ Normas durante la prueba", "⚠️ القواعد أثناء الاختبار", "⚠️ 测试期间的规则"],
+    "• Ne quittez pas la page : ni autre application, ni autre onglet, ni recherche.": ["• Do not leave the page: no other app, no other tab, no searching.", "• Verlassen Sie die Seite nicht: keine andere App, kein anderer Tab, keine Suche.", "• No salga de la página: ni otra aplicación, ni otra pestaña, ni búsquedas.", "• لا تغادروا الصفحة: لا تطبيق آخر ولا تبويب آخر ولا بحث.", "• 请勿离开页面：不得打开其他应用、标签页或进行搜索。"],
+    "• Appel, extinction ou coupure involontaire : votre test reprend là où il s'est arrêté, et le temps perdu vous est rendu (10 minutes maximum au total).": ["• Call, shutdown or accidental cut-off: your test resumes where it stopped and lost time is given back (10 minutes maximum in total).", "• Anruf, Abschalten oder ungewollte Unterbrechung: Der Test wird fortgesetzt und die Zeit gutgeschrieben (insgesamt max. 10 Minuten).", "• Llamada, apagado o corte involuntario: la prueba se reanuda donde se detuvo y se devuelve el tiempo (10 minutos como máximo en total).", "• مكالمة أو إطفاء أو انقطاع غير متعمّد: يُستأنف الاختبار من حيث توقف ويُعوَّض الوقت (10 دقائق إجمالًا كحد أقصى).", "• 来电、关机或意外中断：测试从中断处继续，并补回时间（总计最多 10 分钟）。"],
+    "• Chaque interruption est enregistrée (date et durée) et examinée par l'équipe.": ["• Each interruption is recorded (date and length) and reviewed by the team.", "• Jede Unterbrechung wird erfasst (Zeitpunkt und Dauer) und vom Team geprüft.", "• Cada interrupción se registra (fecha y duración) y la examina el equipo.", "• يُسجَّل كل انقطاع (التاريخ والمدة) ويدرسه الفريق.", "• 每次中断都会记录（时间和时长）并由团队审查。"],
+    "• Toute sortie de la page ou du plein écran compte comme un avertissement.": ["• Any exit from the page or full screen counts as a warning.", "• Jedes Verlassen der Seite oder des Vollbilds zählt als Verwarnung.", "• Toda salida de la página o de la pantalla completa cuenta como advertencia.", "• كل خروج من الصفحة أو من ملء الشاشة يُحتسب إنذارًا.", "• 每次离开页面或退出全屏均记一次警告。"],
+    "• 3 avertissements : le test est terminé et classé en fraude.": ["• 3 warnings: the test ends and is recorded as cheating.", "• 3 Verwarnungen: Der Test endet und gilt als Täuschung.", "• 3 advertencias: la prueba termina y se clasifica como fraude.", "• 3 إنذارات: ينتهي الاختبار ويُصنَّف غشًّا.", "• 3 次警告：测试终止并按作弊处理。"],
+    "• Sans connexion : continuez normalement. Vos réponses sont gardées et envoyées à la reconnexion.": ["• No connection: carry on. Your answers are kept and sent when you reconnect.", "• Ohne Verbindung: Machen Sie weiter. Ihre Antworten werden gespeichert und später gesendet.", "• Sin conexión: continúe. Sus respuestas se guardan y se envían al reconectarse.", "• بدون اتصال: واصلوا بشكل عادي. تُحفظ إجاباتكم وتُرسل عند عودة الاتصال.", "• 断网时请照常答题，答案会保存并在重连后发送。"],
+    "J'ai lu les règles ci-dessus et je les accepte, notamment l'enregistrement de chaque interruption.": ["I have read and accept the rules above, including the recording of each interruption.", "Ich habe die Regeln gelesen und akzeptiere sie, auch die Erfassung jeder Unterbrechung.", "He leído y acepto las normas anteriores, incluido el registro de cada interrupción.", "قرأت القواعد أعلاه وأوافق عليها، ومنها تسجيل كل انقطاع.", "我已阅读并接受上述规则，包括记录每次中断。"],
+    "Message de l'équipe EDUFORCI": ["A message from the EDUFORCI team", "Nachricht des EDUFORCI-Teams", "Mensaje del equipo de EDUFORCI", "رسالة من فريق EDUFORCI", "EDUFORCI 团队寄语"],
+    "Chaque enseignant recruté par EDUFORCI représente notre engagement envers l'excellence, la confiance et la qualité de l'enseignement.": ["Every teacher recruited by EDUFORCI embodies our commitment to excellence, trust and quality teaching.", "Jede von EDUFORCI eingestellte Lehrkraft steht für Exzellenz, Vertrauen und Unterrichtsqualität.", "Cada profesor seleccionado por EDUFORCI representa nuestro compromiso con la excelencia, la confianza y la calidad.", "يمثّل كل معلّم توظّفه EDUFORCI التزامنا بالتميّز والثقة وجودة التعليم.", "EDUFORCI 录用的每位教师，都代表着我们对卓越、信任和教学质量的承诺。"],
+    "Nous vous souhaitons une excellente réussite. Bonne chance !": ["We wish you every success. Good luck!", "Wir wünschen Ihnen viel Erfolg!", "Le deseamos mucho éxito. ¡Suerte!", "نتمنى لكم النجاح. حظًّا موفقًا!", "祝您成功，好运！"],
+    "▶️ Démarrer ma session de test": ["▶️ Start my test session", "▶️ Testsitzung starten", "▶️ Iniciar mi sesión de prueba", "▶️ بدء جلسة الاختبار", "▶️ 开始测试"],
+    "Préparation de votre test...": ["Preparing your test...", "Ihr Test wird vorbereitet...", "Preparando su prueba...", "جارٍ تحضير اختباركم...", "正在准备测试……"],
+    "Correction en cours...": ["Marking in progress...", "Auswertung läuft...", "Corrigiendo...", "جارٍ التصحيح...", "正在评分……"],
+    "Banque de questions indisponible": ["Question bank unavailable", "Fragenpool nicht verfügbar", "Banco de preguntas no disponible", "بنك الأسئلة غير متاح", "题库不可用"],
+    "Navigation rapide": ["Quick navigation", "Schnellnavigation", "Navegación rápida", "تنقّل سريع", "快速导航"],
+    "Répondue": ["Answered", "Beantwortet", "Respondida", "مُجاب عنه", "已答"],
+    "Actuelle": ["Current", "Aktuell", "Actual", "الحالي", "当前"],
+    "À faire": ["To do", "Offen", "Pendiente", "متبقٍّ", "未答"],
+    "🚩 Marquée": ["🚩 Flagged", "🚩 Markiert", "🚩 Marcada", "🚩 مُعلَّم", "🚩 已标记"],
+    "Rédaction": ["Written", "Freitext", "Redacción", "تحريري", "论述题"],
+    "◀ Précédent": ["◀ Previous", "◀ Zurück", "◀ Anterior", "السابق ▶", "◀ 上一题"],
+    "Suivant ▶": ["Next ▶", "Weiter ▶", "Siguiente ▶", "◀ التالي", "下一题 ▶"],
+    "🚩 Marquer pour revenir": ["🚩 Flag to come back", "🚩 Zum Zurückkehren markieren", "🚩 Marcar para volver", "🚩 علِّموا للعودة", "🚩 标记稍后再看"],
+    "🚩 Retirer le marquage": ["🚩 Remove flag", "🚩 Markierung entfernen", "🚩 Quitar la marca", "🚩 إزالة العلامة", "🚩 取消标记"],
+    "✅ Terminer le test": ["✅ Finish the test", "✅ Test beenden", "✅ Terminar la prueba", "✅ إنهاء الاختبار", "✅ 结束测试"],
+    "Écrivez votre réponse ici...": ["Write your answer here...", "Schreiben Sie hier Ihre Antwort...", "Escriba aquí su respuesta...", "اكتبوا إجابتكم هنا...", "请在此作答……"],
+    "Temps écoulé": ["Time is up", "Zeit abgelaufen", "Tiempo agotado", "انتهى الوقت", "时间到"],
+    "Nombre d'avertissements dépassé": ["Too many warnings", "Zu viele Verwarnungen", "Demasiadas advertencias", "تجاوز عدد الإنذارات", "警告次数超限"],
+    "Test terminé par le candidat": ["Test ended by the candidate", "Vom Kandidaten beendet", "Prueba terminada por el candidato", "أنهى المترشّح الاختبار", "考生主动结束"],
+    "Voulez-vous vraiment terminer et envoyer votre test ? Cette action est définitive.": ["Do you really want to finish and send your test? This cannot be undone.", "Möchten Sie den Test wirklich beenden und absenden? Das ist endgültig.", "¿Seguro que quiere terminar y enviar su prueba? Es definitivo.", "هل تريدون فعلًا إنهاء الاختبار وإرساله؟ لا يمكن التراجع.", "确定要结束并提交测试吗？此操作无法撤销。"]
+  };
+  Object.keys(T).forEach(function (k) { if (!I.dico[k]) I.dico[k] = T[k]; });
+  if (I.motifs) I.motifs.push(
+    { re: /^Veuillez remplir ou corriger : (.+)\.$/, liste: true, t: ["Please fill in or correct: $1.", "Bitte ausfüllen oder korrigieren: $1.", "Rellene o corrija: $1.", "يرجى ملء أو تصحيح: $1.", "请填写或更正：$1。"] },
+    { re: /^✅ Déjà envoyé : (.+) \(choisissez un fichier pour le remplacer\)$/, liste: true, t: ["✅ Already sent: $1 (choose a file to replace it)", "✅ Bereits gesendet: $1 (Datei wählen, um sie zu ersetzen)", "✅ Ya enviado: $1 (elija un archivo para reemplazarlo)", "✅ سبق إرساله: $1 (اختاروا ملفًا لاستبداله)", "✅ 已提交：$1（选择文件可替换）"] },
+    { re: /^📎 (.+) \((.+) Mo\) — trop lourd \(3 Mo maximum\)$/, liste: true, t: ["📎 $1 ($2 MB) — too large (3 MB maximum)", "📎 $1 ($2 MB) – zu groß (max. 3 MB)", "📎 $1 ($2 MB): demasiado grande (máx. 3 MB)", "📎 $1 ($2 MB) — كبير جدًا (3 MB كحد أقصى)", "📎 $1（$2 MB）——文件过大（最大 3 MB）"] },
+    { re: /^📎 (.+) \((.+) Mo\)$/, liste: true, t: ["📎 $1 ($2 MB)", "📎 $1 ($2 MB)", "📎 $1 ($2 MB)", "📎 $1 ($2 MB)", "📎 $1（$2 MB）"] },
+    { re: /^(.+?) : format non accepté \((.+)\)\. Utilisez un fichier PDF, JPG ou PNG\.(?: \(détail : .*\))?$/, liste: true, t: ["$1: format not accepted ($2). Use a PDF, JPG or PNG file.", "$1: Format nicht zulässig ($2). Verwenden Sie PDF, JPG oder PNG.", "$1: formato no admitido ($2). Use PDF, JPG o PNG.", "$1: صيغة غير مقبولة ($2). استعملوا PDF أو JPG أو PNG.", "$1：不支持该格式（$2）。请使用 PDF、JPG 或 PNG。"] },
+    { re: /^(.+?) : choisissez une image JPG ou PNG, pas un PDF\.$/, liste: true, t: ["$1: choose a JPG or PNG image, not a PDF.", "$1: Wählen Sie ein JPG- oder PNG-Bild, kein PDF.", "$1: elija una imagen JPG o PNG, no un PDF.", "$1: اختاروا صورة JPG أو PNG وليس PDF.", "$1：请选择 JPG 或 PNG 图片，不能是 PDF。"] },
+    { re: /^(.+?) : le fichier fait (.+) Mo \(maximum 3 Mo\)\. Choisissez (?:un PDF|une image) plus légère?\.$/, liste: true, t: ["$1: the file is $2 MB (3 MB maximum). Choose a smaller one.", "$1: Die Datei hat $2 MB (max. 3 MB). Wählen Sie eine kleinere.", "$1: el archivo pesa $2 MB (máx. 3 MB). Elija uno más ligero.", "$1: حجم الملف $2 MB (الحد الأقصى 3 MB). اختاروا ملفًا أصغر.", "$1：文件为 $2 MB（最大 3 MB），请选择更小的文件。"] },
+    { re: /^⏳ Fichier (.+?) — (.+?) \((.+) Mo\) : (.+) %$/, liste: true, t: ["⏳ File $1 — $2 ($3 MB): $4%", "⏳ Datei $1 – $2 ($3 MB): $4 %", "⏳ Archivo $1: $2 ($3 MB): $4 %", "⏳ الملف $1 — $2 ($3 MB): $4%", "⏳ 文件 $1——$2（$3 MB）：$4%"] },
+    { re: /^Motif : (.+)\.$/, liste: true, t: ["Reason: $1.", "Grund: $1.", "Motivo: $1.", "السبب: $1.", "原因：$1。"] },
+    { re: /^Vous avez déjà passé le test de recrutement le (.+) \(tentative (.+)\)\. Le résultat vous sera communiqué par l'équipe EDUFORCI\.$/, liste: true, t: ["You already took the recruitment test on $1 (attempt $2). The EDUFORCI team will send you the result.", "Sie haben den Test bereits am $1 abgelegt (Versuch $2). Das EDUFORCI-Team teilt Ihnen das Ergebnis mit.", "Ya realizó la prueba el $1 (intento $2). El equipo de EDUFORCI le comunicará el resultado.", "سبق أن أجريتم الاختبار في $1 (المحاولة $2). سيبلغكم فريق EDUFORCI بالنتيجة.", "您已于 $1 参加过招聘测试（第 $2 次）。结果将由 EDUFORCI 团队通知您。"] },
+    { re: /^Le délai de (\d+) heures est dépassé\.$/, liste: true, t: ["The $1-hour time limit has passed.", "Die Frist von $1 Stunden ist abgelaufen.", "Se ha superado el plazo de $1 horas.", "انقضت مهلة $1 ساعة.", "已超过 $1 小时的期限。"] },
+    { re: /^• Au-delà de (\d+) interruption\(s\), chaque sortie de la page compte comme un avertissement\.$/, liste: true, t: ["• Beyond $1 interruption(s), each exit from the page counts as a warning.", "• Nach mehr als $1 Unterbrechung(en) zählt jedes Verlassen als Verwarnung.", "• A partir de $1 interrupción(es), cada salida cuenta como advertencia.", "• بعد تجاوز $1 من الانقطاعات، يُحتسب كل خروج من الصفحة إنذارًا.", "• 中断超过 $1 次后，每次离开页面均记一次警告。"] },
+    { re: /^• Questions réparties entre les matières : (.+)$/, liste: true, t: ["• Questions split across the subjects: $1", "• Fragen verteilt auf die Fächer: $1", "• Preguntas repartidas entre las materias: $1", "• الأسئلة موزّعة على المواد: $1", "• 题目分属以下科目：$1"] },
+    { re: /^Aucune question.*n'est encore disponible pour la matière « (.+?) ».*Merci de contacter l'équipe EDUFORCI\.$/, liste: true, t: ["No suitable question is available yet for $1. Please contact the EDUFORCI team.", "Für $1 ist noch keine passende Frage verfügbar. Bitte kontaktieren Sie das EDUFORCI-Team.", "Aún no hay preguntas disponibles para $1. Contacte con el equipo de EDUFORCI.", "لا توجد أسئلة مناسبة بعد لمادة $1. يرجى التواصل مع فريق EDUFORCI.", "科目 $1 暂无可用题目，请联系 EDUFORCI 团队。"] },
+    { re: /^Question (\d+ \/ \d+)$/, liste: true, t: ["Question $1", "Frage $1", "Pregunta $1", "السؤال $1", "第 $1 题"] },
+    { re: /^Question ouverte — répondez avec vos propres mots \((\d+) points\)\. Cette réponse sera corrigée manuellement par l'équipe EDUFORCI\.$/, liste: true, t: ["Open question — answer in your own words ($1 points). The EDUFORCI team will mark it by hand.", "Offene Frage – antworten Sie in eigenen Worten ($1 Punkte). Das EDUFORCI-Team bewertet sie manuell.", "Pregunta abierta: responda con sus palabras ($1 puntos). El equipo de EDUFORCI la corregirá manualmente.", "سؤال مفتوح — أجيبوا بأسلوبكم ($1 نقاط). يصحّحه فريق EDUFORCI يدويًا.", "开放题——请用自己的话作答（$1 分）。由 EDUFORCI 团队人工评分。"] },
+    { re: /^Avertissement (\d+\/\d+)$/, liste: true, t: ["Warning $1", "Verwarnung $1", "Advertencia $1", "الإنذار $1", "警告 $1"] },
+    { re: /^Il vous reste (\d+) question\(s\) sans réponse\. Voulez-vous vraiment terminer le test maintenant \? Cette action est définitive\.$/, liste: true, t: ["You have $1 unanswered question(s). Do you really want to finish now? This cannot be undone.", "$1 Frage(n) sind unbeantwortet. Wirklich jetzt beenden? Das ist endgültig.", "Le quedan $1 pregunta(s) sin responder. ¿Terminar ahora? Es definitivo.", "بقيت $1 من الأسئلة دون إجابة. هل تريدون إنهاء الاختبار الآن؟ لا يمكن التراجع.", "还有 $1 题未作答。确定现在结束吗？此操作无法撤销。"] },
+    { re: /^Erreur au démarrage du test : (.+)$/, liste: true, t: ["Error starting the test: $1", "Fehler beim Teststart: $1", "Error al iniciar la prueba: $1", "خطأ عند بدء الاختبار: $1", "测试启动出错：$1"] },
+    { re: /^Erreur lors de la finalisation : (.+)$/, liste: true, t: ["Error while finishing: $1", "Fehler beim Abschließen: $1", "Error al finalizar: $1", "خطأ أثناء الإنهاء: $1", "提交时出错：$1"] },
+   { re: /^Erreur lors de la finalisation : (.+)$/, liste: true, t: ["Error while finishing: $1", "Fehler beim Abschließen: $1", "Error al finalizar: $1", "خطأ أثناء الإنهاء: $1", "提交时出错：$1"] },
+    { re: /^Erreur lors de la génération du PDF : (.+)$/, liste: true, t: ["PDF generation error: $1", "Fehler beim Erstellen des PDF: $1", "Error al generar el PDF: $1", "خطأ أثناء إنشاء PDF: $1", "生成 PDF 出错：$1"] }
+  );
+
+  // Les fenêtres « OK / Annuler » du test (ne passent pas par les notifications)
+  var ancienConfirm = window.confirm;
+  window.confirm = function (msg) {
+    var lang = document.documentElement.getAttribute("lang") || "fr";
+    var i = ["en", "de", "es", "ar", "zh-CN"].indexOf(lang), cle = String(msg), t = null;
+    if (i > -1) {
+      if (I.dico[cle]) t = I.dico[cle][i];
+      else (I.motifs || []).some(function (m) {
+        var r = cle.match(m.re);
+        if (r) t = m.t[i].replace("$1", r[1]);
+        return !!r;
+      });
+    }
+    return ancienConfirm.call(window, t || msg);
+  };
+})();
+(function () {
+  if (window.EDUFORCI_I18N && window.EDUFORCI_I18N.motifs) window.EDUFORCI_I18N.motifs.push(
+    { re: /^• (\d+) questions de connaissances disciplinaires$/, t: ["• $1 subject knowledge questions", "• $1 Fachfragen", "• $1 preguntas de la materia", "• $1 أسئلة في مادة التخصص", "• $1 道学科知识题"] },
+    { re: /^• (\d+) questions de pédagogie$/, t: ["• $1 teaching method questions", "• $1 Fragen zur Pädagogik", "• $1 preguntas de pedagogía", "• $1 أسئلة في التربية", "• $1 道教学法题"] },
+    { re: /^• (\d+) études de cas professionnelles$/, t: ["• $1 professional case studies", "• $1 berufliche Fallstudien", "• $1 casos prácticos", "• $1 دراسات حالة مهنية", "• $1 道职业案例题"] },
+    { re: /^• (\d+) questions de rédaction, corrigées manuellement$/, t: ["• $1 written questions, marked by hand", "• $1 Freitextfragen, manuell bewertet", "• $1 preguntas de redacción, corregidas manualmente", "• $1 أسئلة تحريرية تُصحَّح يدويًا", "• $1 道论述题，人工评分"] }
+  );
+})();
+
+/* --- Ma candidature (suivi), documents, paramètres, tableau de bord --- */
+(function () {
+  var I = window.EDUFORCI_I18N;
+  if (!I) return;
+  var T = {
+    "Ma candidature enseignant | EDUFORCI": ["My teacher application | EDUFORCI", "Meine Bewerbung als Lehrkraft | EDUFORCI", "Mi candidatura de profesor | EDUFORCI", "ترشّحي كمعلّم | EDUFORCI", "我的教师申请 | EDUFORCI"],
+    "⏳ Chargement de votre dossier...": ["⏳ Loading your application...", "⏳ Ihre Bewerbung wird geladen...", "⏳ Cargando su expediente...", "⏳ جارٍ تحميل ملفكم...", "⏳ 正在加载您的申请……"],
+    "🟠 En vérification": ["🟠 Under review", "🟠 In Prüfung", "🟠 En verificación", "🟠 قيد التحقق", "🟠 审核中"],
+    "🟢 Documents validés": ["🟢 Documents approved", "🟢 Dokumente bestätigt", "🟢 Documentos validados", "🟢 تم اعتماد الوثائق", "🟢 文件已通过"],
+    "🟣 Test autorisé": ["🟣 Test authorised", "🟣 Test freigegeben", "🟣 Prueba autorizada", "🟣 الاختبار مسموح", "🟣 已允许测试"],
+    "📅 Convoqué (épreuve pédagogique)": ["📅 Called (teaching test)", "📅 Eingeladen (Lehrprobe)", "📅 Convocado (prueba pedagógica)", "📅 مدعوّ (اختبار تربوي)", "📅 已通知（试讲）"],
+    "📅 Convoqué (entretien)": ["📅 Called (interview)", "📅 Eingeladen (Gespräch)", "📅 Convocado (entrevista)", "📅 مدعوّ (مقابلة)", "📅 已通知（面试）"],
+    "❌ Refusé": ["❌ Declined", "❌ Abgelehnt", "❌ Rechazado", "❌ مرفوض", "❌ 未通过"],
+    "🚫 Candidature annulée": ["🚫 Application cancelled", "🚫 Bewerbung annulliert", "🚫 Candidatura anulada", "🚫 أُلغي الترشّح", "🚫 申请已取消"],
+    "🎉 Admis": ["🎉 Admitted", "🎉 Angenommen", "🎉 Admitido", "🎉 مقبول", "🎉 已录取"],
+    "📩 Soumise": ["📩 Submitted", "📩 Eingereicht", "📩 Enviada", "📩 مُرسَل", "📩 已提交"],
+    "Dossier soumis": ["Application submitted", "Bewerbung eingereicht", "Expediente enviado", "تم إرسال الملف", "申请已提交"],
+    "Vérification des documents": ["Document check", "Prüfung der Dokumente", "Verificación de documentos", "التحقق من الوثائق", "文件审核"],
+    "Documents validés": ["Documents approved", "Dokumente bestätigt", "Documentos validados", "تم اعتماد الوثائق", "文件已通过"],
+    "Test autorisé": ["Test authorised", "Test freigegeben", "Prueba autorizada", "الاختبار مسموح", "已允许测试"],
+    "Admission finale": ["Final admission", "Endgültige Zulassung", "Admisión final", "القبول النهائي", "最终录取"],
+    "Suivi du dossier": ["Application progress", "Stand der Bewerbung", "Seguimiento del expediente", "متابعة الملف", "申请进度"],
+    "Aucune candidature envoyée": ["No application sent", "Keine Bewerbung gesendet", "Ninguna candidatura enviada", "لم يُرسل أي ترشّح", "尚未提交申请"],
+    "Vous n'avez pas encore constitué votre dossier de candidature enseignant.": ["You have not put together your teacher application yet.", "Sie haben noch keine Bewerbung als Lehrkraft erstellt.", "Aún no ha preparado su candidatura de profesor.", "لم تُعدّوا ملف الترشّح للتدريس بعد.", "您还没有准备教师申请材料。"],
+    "Complétez-le pour rejoindre le corps enseignant EDUFORCI.": ["Complete it to join the EDUFORCI teaching staff.", "Füllen Sie sie aus, um dem EDUFORCI-Lehrerteam beizutreten.", "Complételo para unirse al profesorado de EDUFORCI.", "أكملوه للانضمام إلى هيئة التدريس في EDUFORCI.", "完成后即可申请加入 EDUFORCI 教师团队。"],
+    "Créer ma candidature": ["Create my application", "Bewerbung erstellen", "Crear mi candidatura", "إنشاء ترشّحي", "创建申请"],
+    "Dossier non retenu. Vous pouvez le modifier et le soumettre à nouveau.": ["Application not selected. You can change it and submit it again.", "Nicht berücksichtigt. Sie können sie ändern und erneut einreichen.", "Expediente no seleccionado. Puede modificarlo y volver a enviarlo.", "لم يُقبل الملف. يمكنكم تعديله وإرساله من جديد.", "申请未通过。您可以修改后重新提交。"],
+    "MA CANDIDATURE EDUFORCI": ["MY EDUFORCI APPLICATION", "MEINE EDUFORCI-BEWERBUNG", "MI CANDIDATURA EDUFORCI", "ترشّحي في EDUFORCI", "我的 EDUFORCI 申请"],
+    "Matière(s)": ["Subject(s)", "Fach/Fächer", "Materia(s)", "المادة (المواد)", "科目"],
+    "Statut": ["Status", "Status", "Estado", "الحالة", "状态"],
+    "Documents": ["Documents", "Dokumente", "Documentos", "المستندات", "文件"],
+    "✏️ Modifier ma candidature": ["✏️ Edit my application", "✏️ Bewerbung ändern", "✏️ Modificar mi candidatura", "✏️ تعديل ترشّحي", "✏️ 修改申请"],
+    "📅 Convocation": ["📅 Invitation", "📅 Einladung", "📅 Convocatoria", "📅 استدعاء", "📅 通知"],
+    "Date": ["Date", "Datum", "Fecha", "التاريخ", "日期"],
+    "Heure": ["Time", "Uhrzeit", "Hora", "الساعة", "时间"],
+    "Lieu / lien": ["Place / link", "Ort / Link", "Lugar / enlace", "المكان / الرابط", "地点/链接"],
+    "🎉 Félicitations !": ["🎉 Congratulations!", "🎉 Herzlichen Glückwunsch!", "🎉 ¡Enhorabuena!", "🎉 تهانينا!", "🎉 恭喜！"],
+    "Votre candidature est acceptée.": ["Your application has been accepted.", "Ihre Bewerbung wurde angenommen.", "Su candidatura ha sido aceptada.", "تم قبول ترشّحكم.", "您的申请已通过。"],
+    "Bienvenue chez EDUFORCI.": ["Welcome to EDUFORCI.", "Willkommen bei EDUFORCI.", "Bienvenido a EDUFORCI.", "مرحبًا بكم في EDUFORCI.", "欢迎加入 EDUFORCI。"],
+    "📥 Voir / télécharger mon certificat": ["📥 View / download my certificate", "📥 Zertifikat ansehen / herunterladen", "📥 Ver / descargar mi certificado", "📥 عرض / تنزيل شهادتي", "📥 查看/下载我的证书"],
+    "Votre profil sera prochainement publié.": ["Your profile will be published soon.", "Ihr Profil wird bald veröffentlicht.", "Su perfil se publicará pronto.", "سيُنشر ملفكم قريبًا.", "您的资料即将发布。"],
+    "Décision": ["Decision", "Entscheidung", "Decisión", "القرار", "决定"],
+    "Nous vous remercions pour votre participation.": ["Thank you for taking part.", "Vielen Dank für Ihre Teilnahme.", "Gracias por su participación.", "نشكركم على مشاركتكم.", "感谢您的参与。"],
+    "Après étude de votre dossier, votre candidature n'a pas été retenue.": ["After reviewing your file, your application was not selected.", "Nach Prüfung wurde Ihre Bewerbung nicht berücksichtigt.", "Tras estudiar su expediente, su candidatura no ha sido seleccionada.", "بعد دراسة ملفكم، لم يُقبل ترشّحكم.", "经审核，您的申请未被录用。"],
+    "Nous vous encourageons à postuler à nouveau lorsque les conditions seront réunies.": ["We encourage you to apply again when you meet the conditions.", "Bewerben Sie sich gern erneut, sobald die Voraussetzungen erfüllt sind.", "Le animamos a postularse de nuevo cuando reúna las condiciones.", "ندعوكم إلى الترشّح من جديد عند استيفاء الشروط.", "欢迎您在条件具备时再次申请。"],
+    "Votre candidature a été annulée.": ["Your application has been cancelled.", "Ihre Bewerbung wurde annulliert.", "Su candidatura ha sido anulada.", "تم إلغاء ترشّحكم.", "您的申请已被取消。"],
+    "Motif": ["Reason", "Grund", "Motivo", "السبب", "原因"],
+    "Non précisé": ["Not specified", "Nicht angegeben", "No indicado", "غير محدّد", "未说明"],
+    "Pour toute information complémentaire, contactez EDUFORCI.": ["For more information, contact EDUFORCI.", "Für weitere Auskünfte wenden Sie sich an EDUFORCI.", "Para más información, contacte con EDUFORCI.", "لمزيد من المعلومات، تواصلوا مع EDUFORCI.", "详情请联系 EDUFORCI。"],
+    "Message de l'administrateur": ["Message from the administrator", "Nachricht der Verwaltung", "Mensaje del administrador", "رسالة من المسؤول", "管理员消息"],
+    "🧪 Test de recrutement": ["🧪 Recruitment test", "🧪 Einstellungstest", "🧪 Prueba de selección", "🧪 اختبار التوظيف", "🧪 招聘测试"],
+    "Votre dossier a été validé. Vous pouvez maintenant passer le test de recrutement EDUFORCI.": ["Your application has been approved. You can now take the EDUFORCI recruitment test.", "Ihre Bewerbung wurde bestätigt. Sie können jetzt den Einstellungstest ablegen.", "Su expediente ha sido validado. Ya puede realizar la prueba de selección.", "تمت الموافقة على ملفكم. يمكنكم الآن إجراء اختبار التوظيف.", "您的材料已通过，现在可以参加招聘测试。"],
+    "▶ Passer le test de recrutement": ["▶ Take the recruitment test", "▶ Einstellungstest starten", "▶ Hacer la prueba de selección", "إجراء اختبار التوظيف ◀", "▶ 参加招聘测试"],
+    "Documents | EDUFORCI": ["Documents | EDUFORCI", "Dokumente | EDUFORCI", "Documentos | EDUFORCI", "المستندات | EDUFORCI", "文件 | EDUFORCI"],
+    "Documents mis à votre disposition par EDUFORCI.": ["Documents provided to you by EDUFORCI.", "Von EDUFORCI bereitgestellte Dokumente.", "Documentos puestos a su disposición por EDUFORCI.", "مستندات توفّرها لكم EDUFORCI.", "EDUFORCI 为您提供的文件。"],
+    "🔍 Rechercher un document…": ["🔍 Search for a document…", "🔍 Dokument suchen…", "🔍 Buscar un documento…", "🔍 ابحثوا عن مستند…", "🔍 搜索文件……"],
+    "Toutes les catégories": ["All categories", "Alle Kategorien", "Todas las categorías", "جميع الفئات", "所有类别"],
+    "⏳ Chargement…": ["⏳ Loading…", "⏳ Wird geladen…", "⏳ Cargando…", "⏳ جارٍ التحميل…", "⏳ 加载中……"],
+    "Impossible de charger les documents.": ["Unable to load the documents.", "Dokumente konnten nicht geladen werden.", "No se pudieron cargar los documentos.", "تعذّر تحميل المستندات.", "无法加载文件。"],
+    "Aucun résultat.": ["No results.", "Keine Ergebnisse.", "Sin resultados.", "لا توجد نتائج.", "无结果。"],
+    "Aucun document disponible pour le moment.": ["No documents available yet.", "Noch keine Dokumente verfügbar.", "Aún no hay documentos disponibles.", "لا توجد مستندات حاليًا.", "暂无可用文件。"],
+    "⬇ Télécharger": ["⬇ Download", "⬇ Herunterladen", "⬇ Descargar", "⬇ تنزيل", "⬇ 下载"],
+    "Téléchargement…": ["Downloading…", "Wird heruntergeladen…", "Descargando…", "جارٍ التنزيل…", "下载中……"],
+    "Paramètres | EDUFORCI": ["Settings | EDUFORCI", "Einstellungen | EDUFORCI", "Ajustes | EDUFORCI", "الإعدادات | EDUFORCI", "设置 | EDUFORCI"],
+    "Gérez les informations de connexion de votre compte.": ["Manage your account login details.", "Verwalten Sie Ihre Anmeldedaten.", "Gestione los datos de acceso de su cuenta.", "أديروا بيانات الدخول إلى حسابكم.", "管理您账户的登录信息。"],
+    "🔒 Changer mon mot de passe": ["🔒 Change my password", "🔒 Passwort ändern", "🔒 Cambiar mi contraseña", "🔒 تغيير كلمة المرور", "🔒 修改密码"],
+    "Mot de passe actuel": ["Current password", "Aktuelles Passwort", "Contraseña actual", "كلمة المرور الحالية", "当前密码"],
+    "Votre mot de passe actuel": ["Your current password", "Ihr aktuelles Passwort", "Su contraseña actual", "كلمة مروركم الحالية", "您的当前密码"],
+    "Nouveau mot de passe": ["New password", "Neues Passwort", "Nueva contraseña", "كلمة المرور الجديدة", "新密码"],
+    "Au moins 6 caractères": ["At least 6 characters", "Mindestens 6 Zeichen", "Al menos 6 caracteres", "6 أحرف على الأقل", "至少 6 个字符"],
+    "Mettre à jour le mot de passe": ["Update password", "Passwort aktualisieren", "Actualizar contraseña", "تحديث كلمة المرور", "更新密码"],
+    "✔ Mot de passe mis à jour avec succès.": ["✔ Password updated.", "✔ Passwort aktualisiert.", "✔ Contraseña actualizada.", "✔ تم تحديث كلمة المرور.", "✔ 密码已更新。"],
+    "Vous serez redirigé(e) vers la page de connexion enseignant.": ["You will be taken to the teacher login page.", "Sie werden zur Anmeldeseite für Lehrkräfte weitergeleitet.", "Se le redirigirá a la página de acceso de profesores.", "سيتم تحويلكم إلى صفحة دخول المعلّمين.", "您将跳转到教师登录页面。"],
+    "Se déconnecter": ["Log out", "Abmelden", "Cerrar sesión", "تسجيل الخروج", "退出登录"],
+    "Merci de remplir les deux champs.": ["Please fill in both fields.", "Bitte füllen Sie beide Felder aus.", "Rellene los dos campos.", "يرجى ملء الحقلين.", "请填写两个字段。"],
+    "Le nouveau mot de passe doit contenir au moins 6 caractères.": ["The new password must have at least 6 characters.", "Das neue Passwort muss mindestens 6 Zeichen haben.", "La nueva contraseña debe tener al menos 6 caracteres.", "يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل.", "新密码至少需要 6 个字符。"],
+    "📢 Devenez enseignant certifié EDUFORCI": ["📢 Become an EDUFORCI certified teacher", "📢 Werden Sie zertifizierte EDUFORCI-Lehrkraft", "📢 Conviértase en profesor certificado EDUFORCI", "📢 كونوا معلّمين معتمدين لدى EDUFORCI", "📢 成为 EDUFORCI 认证教师"],
+    "🎓 Vous êtes inscrit sur la plateforme ? Passez à l'étape suivante !": ["🎓 Registered on the platform? Take the next step!", "🎓 Schon registriert? Machen Sie den nächsten Schritt!", "🎓 ¿Ya está inscrito? ¡Dé el siguiente paso!", "🎓 مسجّلون في المنصّة؟ انتقلوا إلى الخطوة التالية!", "🎓 已在平台注册？迈出下一步！"],
+    "Postulez pour rejoindre les": ["Apply to join the", "Bewerben Sie sich als", "Postúlese para unirse a los", "قدّموا ترشّحكم للانضمام إلى", "申请加入"],
+    "enseignants certifiés de la structure EDUFORCI": ["certified teachers of EDUFORCI", "zertifizierte Lehrkraft von EDUFORCI", "profesores certificados de EDUFORCI", "المعلّمين المعتمدين لدى EDUFORCI", "EDUFORCI 认证教师队伍"],
+    "Gagnez la confiance des parents et des élèves.": ["Earn the trust of parents and students.", "Gewinnen Sie das Vertrauen von Eltern und Schülern.", "Gane la confianza de padres y alumnos.", "اكسبوا ثقة أولياء الأمور والتلاميذ.", "赢得家长和学生的信任。"],
+    "Soyez mis en avant sur la plateforme.": ["Be highlighted on the platform.", "Werden Sie auf der Plattform hervorgehoben.", "Destaque en la plataforma.", "احصلوا على ظهور مميّز في المنصّة.", "在平台上获得重点展示。"],
+    "Recevez plus de demandes de missions.": ["Receive more mission requests.", "Erhalten Sie mehr Auftragsanfragen.", "Reciba más solicitudes de misiones.", "تلقّوا طلبات مهمات أكثر.", "获得更多任务请求。"],
+    "Comment faire ?": ["How does it work?", "So geht's", "¿Cómo hacerlo?", "كيف ذلك؟", "如何申请？"],
+    "Complétez votre profil.": ["Complete your profile.", "Vervollständigen Sie Ihr Profil.", "Complete su perfil.", "أكملوا ملفكم.", "完善您的资料。"],
+    "Cliquez sur le bouton « Poser ma candidature » ci-dessous.": ["Tap the “Apply now” button below.", "Tippen Sie unten auf „Jetzt bewerben“.", "Pulse el botón «Presentar mi candidatura».", "اضغطوا على زر «تقديم ترشّحي» أدناه.", "点击下方的“提交申请”按钮。"],
+    "Suivez les étapes de sélection de l'équipe EDUFORCI.": ["Follow the EDUFORCI team's selection steps.", "Durchlaufen Sie die Auswahlschritte des EDUFORCI-Teams.", "Siga las etapas de selección del equipo de EDUFORCI.", "اتبعوا مراحل الانتقاء لفريق EDUFORCI.", "按照 EDUFORCI 团队的选拔步骤进行。"],
+    "📝 Poser ma candidature": ["📝 Apply now", "📝 Jetzt bewerben", "📝 Presentar mi candidatura", "📝 تقديم ترشّحي", "📝 提交申请"],
+    "🎉 Bienvenue sur EDUFORCI !": ["🎉 Welcome to EDUFORCI!", "🎉 Willkommen bei EDUFORCI!", "🎉 ¡Bienvenido a EDUFORCI!", "🎉 مرحبًا بكم في EDUFORCI!", "🎉 欢迎来到 EDUFORCI！"],
+    "Une petite question pour nous aider :": ["One quick question to help us:", "Eine kurze Frage, um uns zu helfen:", "Una pregunta para ayudarnos:", "سؤال صغير لمساعدتنا:", "帮我们回答一个小问题："],
+    "comment avez-vous découvert notre site ?": ["how did you find our site?", "Wie haben Sie unsere Website entdeckt?", "¿cómo conoció nuestro sitio?", "كيف عرفتم موقعنا؟", "您是如何知道本网站的？"],
+    "🔍 Recherche sur Google": ["🔍 Google search", "🔍 Google-Suche", "🔍 Búsqueda en Google", "🔍 البحث في Google", "🔍 Google 搜索"],
+    "🤝 Un ami, un collègue ou un proche": ["🤝 A friend, colleague or relative", "🤝 Freunde, Kollegen oder Familie", "🤝 Un amigo, colega o familiar", "🤝 صديق أو زميل أو قريب", "🤝 朋友、同事或亲人"],
+    "📄 Flyer ou affiche": ["📄 Flyer or poster", "📄 Flyer oder Plakat", "📄 Folleto o cartel", "📄 منشور أو ملصق", "📄 传单或海报"],
+    "✏️ Autre": ["✏️ Other", "✏️ Sonstiges", "✏️ Otro", "✏️ أخرى", "✏️ 其他"],
+    "Précisez (ex : une émission, un groupe, une personne...)": ["Please specify (a programme, a group, a person...)", "Bitte angeben (Sendung, Gruppe, Person...)", "Especifique (un programa, un grupo, una persona...)", "حدّدوا (برنامج، مجموعة، شخص...)", "请说明（节目、群组、某人等）"],
+    "Valider ma réponse": ["Send my answer", "Antwort senden", "Enviar mi respuesta", "تأكيد إجابتي", "提交回答"],
+    "Répondre plus tard": ["Answer later", "Später antworten", "Responder más tarde", "الإجابة لاحقًا", "稍后回答"],
+    "Merci de choisir une réponse.": ["Please choose an answer.", "Bitte wählen Sie eine Antwort.", "Elija una respuesta.", "يرجى اختيار إجابة.", "请选择一个答案。"],
+    "Merci de préciser votre réponse.": ["Please specify your answer.", "Bitte präzisieren Sie Ihre Antwort.", "Precise su respuesta.", "يرجى توضيح إجابتكم.", "请补充说明。"],
+    "⏳ Envoi...": ["⏳ Sending...", "⏳ Wird gesendet...", "⏳ Enviando...", "⏳ جارٍ الإرسال...", "⏳ 发送中……"],
+    "Une erreur est survenue. Réessayez.": ["An error occurred. Try again.", "Es ist ein Fehler aufgetreten. Versuchen Sie es erneut.", "Se ha producido un error. Inténtelo de nuevo.", "حدث خطأ. أعيدوا المحاولة.", "出错了，请重试。"]
+  };
+  Object.keys(T).forEach(function (k) { if (!I.dico[k]) I.dico[k] = T[k]; });
+  if (I.motifs) I.motifs.push(
+    { re: /^Félicitations\. Vous êtes convoqué\(e\) à (.+)\.$/, t: ["Congratulations. You are invited to $1.", "Glückwunsch. Sie sind eingeladen: $1.", "Enhorabuena. Queda convocado: $1.", "تهانينا. أنتم مدعوّون إلى: $1.", "恭喜，请您参加：$1。"] },
+    { re: /^Impossible de changer le mot de passe : (.+)$/, t: ["Unable to change the password: $1", "Passwort konnte nicht geändert werden: $1", "No se pudo cambiar la contraseña: $1", "تعذّر تغيير كلمة المرور: $1", "无法修改密码：$1"] },
+    { re: /^Erreur de téléchargement : (.+)$/, t: ["Download error: $1", "Fehler beim Herunterladen: $1", "Error de descarga: $1", "خطأ في التنزيل: $1", "下载出错：$1"] }
+  );
+})();
+(function () {
+  var I = window.EDUFORCI_I18N;
+  if (I && I.motifs) I.motifs.push({ re: /^(✅|❌) (.+)$/, liste: true, t: ["$1 $2", "$1 $2", "$1 $2", "$1 $2", "$1 $2"] });
+})();
